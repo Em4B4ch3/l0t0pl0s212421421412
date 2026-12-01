@@ -1,47 +1,52 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
-<title>Brinco</title>
+<title>Loto Plus</title>
 <style>
   :root{
     --navH:64px;
-    --blue:#0057b8;
-    --blue2:#003f8f;
-    --yellow:#ffd51f;
-    --yellow2:#ffea7a;
+    --red:#f44336;
     --bg:#f4f4f6;
     --card:#ffffff;
-    --text:#263238;
-    --muted:#737b85;
+    --text:#333333;
+    --muted:#777777;
     --danger:#c62828;
     --ok:#2e7d32;
-    --warn:#fbc02d;
     --radius:16px;
     --pill:999px;
     --shadow:0 6px 16px rgba(0,0,0,.12);
   }
-  *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box;-webkit-user-select:none;user-select:none;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--text);overflow:hidden}
   body.dark{
-    --bg:#10151c;
-    --card:#17202b;
+    --bg:#111111;
+    --card:#1a1a1a;
     --text:#ffffff;
-    --muted:#c7d0dd;
+    --muted:#bbbbbb;
     --shadow:0 6px 16px rgba(0,0,0,.9);
   }
 
-  .app{height:100%;display:flex;flex-direction:column;background:var(--bg)}
+  .app{height:100%;display:flex;flex-direction:column}
   .content{flex:1;position:relative;padding-bottom:var(--navH)}
-  .tab{position:absolute;inset:0;display:none;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg)}
+  .tab{position:absolute;inset:0;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
   .tab.active{display:block}
 
-  .phone{width:100%;max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--bg)}
+  .phone{
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    background:var(--bg);
+  }
+
   .header{
-    background:linear-gradient(135deg,var(--blue),var(--blue2));
+    background:var(--red);
     color:#fff;
     padding:14px 18px;
     display:flex;
@@ -50,162 +55,503 @@
     position:sticky;
     top:0;
     z-index:10;
-    box-shadow:0 2px 8px rgba(0,0,0,.25);
+    box-shadow:0 2px 6px rgba(0,0,0,.2);
   }
   .header .inner{text-align:center}
-  .header .title{font-size:24px;font-weight:950;color:var(--yellow);letter-spacing:.4px;text-shadow:0 2px 3px rgba(0,0,0,.35)}
-  .header .sub{font-size:13px;opacity:.98;margin-top:3px;color:#fff;font-weight:800}
-  .btn-theme{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--yellow);font-size:24px;cursor:pointer;padding:4px}
+  .header .title{font-size:22px;font-weight:900}
+  .header .sub{font-size:13px;opacity:.95;margin-top:3px}
+  .btn-theme{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    color:#fff;
+    font-size:24px;
+    cursor:pointer;
+    padding:4px;
+  }
 
   .main{padding:10px 10px 80px;flex:1}
-  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 12px;margin-bottom:10px;color:var(--text)}
-  .date{font-size:16px;font-weight:900;text-align:center;margin-bottom:4px}
-  .draw{font-size:13px;text-align:center;color:var(--muted);font-weight:800}
-  .badge{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(0,87,184,.08);color:var(--blue);margin:8px auto 0;text-align:center;line-height:1.25}
-  body.dark .badge{background:rgba(255,213,31,.10);color:var(--yellow)}
-
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:14px 14px 12px;
+    margin-bottom:10px;
+    color:var(--text);
+  }
+  .date{font-size:16px;font-weight:800;text-align:center;margin-bottom:4px}
+  .draw{font-size:13px;text-align:center;color:var(--muted);font-weight:700}
+  .badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;
+    background:rgba(0,0,0,.06);color:var(--muted);margin:8px auto 0;
+  }
+  body.dark .badge{background:rgba(255,255,255,.06)}
   .sections{margin-top:10px;display:flex;flex-direction:column;gap:10px}
   .section{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid rgba(0,0,0,.07)}
-  body.dark .section{border-color:#2d3a49}
-  .section-header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:var(--yellow);padding:8px 10px;font-size:13px;font-weight:950;text-align:center;text-transform:uppercase;letter-spacing:.4px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  body.dark .section{border-color:#333}
+  .section-header{
+    background:var(--red);color:#fff;padding:7px 10px;
+    font-size:12px;font-weight:900;text-align:center;text-transform:uppercase;letter-spacing:.4px
+  }
   .section-body{padding:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-  .ball{min-width:36px;min-height:36px;padding:7px 0;border-radius:var(--pill);background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 2px 6px rgba(0,0,0,.13);font-size:15px;text-align:center;font-weight:900;color:#123b70;display:inline-flex;align-items:center;justify-content:center}
-  body.dark .ball{background:#263343;color:#fff;border-color:rgba(255,255,255,.1);box-shadow:0 2px 6px rgba(0,0,0,.8)}
+  .ball{
+    min-width:36px;padding:7px 0;border-radius:var(--pill);
+    background:#fff;border:1px solid rgba(0,0,0,.1);
+    box-shadow:0 2px 6px rgba(0,0,0,.12);
+    font-size:15px;text-align:center;font-weight:800;color:#333
+  }
+  body.dark .ball{background:#2a2a2a;color:#fff;border-color:rgba(255,255,255,.1);box-shadow:0 2px 6px rgba(0,0,0,.8)}
   .ball.hit{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
-  .ball.consulta{background:var(--yellow)!important;color:#111!important;border-color:#fbc02d!important}
+  .ball.plus{background:#ffd54f!important;color:#111!important;border-color:#fbc02d!important}
   .row-center{display:flex;justify-content:center}
-  .small{font-size:12px;color:var(--muted);font-weight:700}
-  .center{text-align:center}
-  .title2{font-size:20px;font-weight:950;text-align:center;margin:0;color:var(--text)}
-  body.dark .title2{color:#fff}
-
-  .btn-big,.btn-add,.btn-secondary,.btn-danger{width:100%;padding:14px 12px;border:none;border-radius:14px;font-weight:950;font-size:16px;cursor:pointer;box-shadow:var(--shadow);letter-spacing:.2px}
+  .label-soft{font-size:12px;font-weight:800;color:var(--muted);text-align:center}
+  .btn-big,.btn-add,.btn-secondary,.btn-danger{
+    width:100%;padding:14px 12px;border:none;border-radius:14px;
+    font-weight:900;font-size:16px;cursor:pointer;box-shadow:var(--shadow)
+  }
   .btn-big,.btn-add{background:#000;color:#fff}
-  .btn-big.yellow,.btn-add.yellow{background:#000;color:var(--yellow)}
-  .btn-secondary{background:#e2e7ef;color:#111}
-  body.dark .btn-secondary{background:#243144;color:#fff}
+  .btn-secondary{background:#e0e0e0;color:#111}
+  body.dark .btn-secondary{background:#333;color:#fff}
   .btn-danger{background:var(--danger);color:#fff}
-  .btn-blue{background:var(--blue)!important;color:var(--yellow)!important}
   .btn-row{display:flex;gap:8px;flex-wrap:wrap}
   .btn-row > *{flex:1}
 
-  .nav{height:var(--navH);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid rgba(0,0,0,.12);display:flex;z-index:9999}
-  body.dark .nav{background:#121923;border-top-color:#2d3a49}
-  .nav button{flex:1;border:0;background:transparent;padding:6px 2px;font-size:12px;color:#5e6570;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
-  body.dark .nav button{color:#b9c3d1}
+  .nav{
+    height:var(--navH);position:fixed;left:0;right:0;bottom:0;background:#fff;
+    border-top:1px solid rgba(0,0,0,.12);display:flex;z-index:9999;
+  }
+  .nav button{
+    flex:1;border:0;background:transparent;padding:6px 2px;font-size:12px;color:#666;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer
+  }
   .nav .ico{font-size:20px;line-height:1}
-  .nav button.active{color:var(--blue);font-weight:900}
-  body.dark .nav button.active{color:var(--yellow)}
+  .nav button.active{color:var(--red);font-weight:700}
 
-  .tabla{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px;border:1px solid rgba(0,0,0,.10);margin:10px 0 2px}
+  .tabla{
+    width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;
+    border-radius:12px;border:1px solid rgba(0,0,0,.10);margin:10px 0 2px
+  }
   body.dark .tabla{border-color:rgba(255,255,255,.12)}
-  .tabla th{background:rgba(0,87,184,.10);color:var(--text);font-size:12px;padding:10px 8px;text-align:center;font-weight:950;letter-spacing:.3px}
-  body.dark .tabla th{background:rgba(255,213,31,.10);color:#fff}
-  .tabla td{padding:10px 8px;text-align:center;font-size:13px;font-weight:800;border-top:1px solid rgba(0,0,0,.08)}
+  .tabla th{
+    background:rgba(0,0,0,.06);color:var(--text);font-size:12px;padding:10px 8px;
+    text-align:center;font-weight:900;letter-spacing:.3px
+  }
+  body.dark .tabla th{background:rgba(255,255,255,.06)}
+  .tabla td{
+    padding:10px 8px;text-align:center;font-size:13px;font-weight:700;
+    border-top:1px solid rgba(0,0,0,.08)
+  }
   body.dark .tabla td{border-top:1px solid rgba(255,255,255,.10)}
 
-  /* Mis jugadas */
-  .mis-jugadas-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-  .mis-jugadas-top .title2{flex:1;margin:0}
-  .share-spacer{width:78px;min-width:78px}
-  .btn-share-mini{width:78px;min-width:78px;border:none;border-radius:10px;background:#000;color:var(--yellow);font-size:11px;line-height:1.05;font-weight:950;padding:8px 6px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-  body.dark .btn-share-mini{background:#fff;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.7)}
-  #lista-jugadas.jugadas-scroll-box{max-height:322px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(0,0,0,.32);border-radius:8px;padding:4px;margin-top:10px!important}
-  body.dark #lista-jugadas.jugadas-scroll-box{border-color:rgba(255,255,255,.32)}
-  #lista-jugadas.jugadas-scroll-box .list-item:last-child{margin-bottom:0}
-  .list-item{display:block;padding:10px 10px 9px;border-radius:12px;background:#fff;border:1px solid #ddd;box-shadow:0 2px 6px rgba(0,0,0,.08);margin-bottom:10px;cursor:pointer}
-  body.dark .list-item{background:#202b38;border-color:#344150;box-shadow:0 2px 6px rgba(0,0,0,.9)}
+  .small{font-size:12px;color:var(--muted)}
+  .center{text-align:center}
+  .title2{font-size:18px;font-weight:900;text-align:center;margin:0}
+  /* ===== COMPARTIR JUGADAS ===== */
+  .mis-jugadas-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .mis-jugadas-top .title2{
+    flex:1;
+    margin:0;
+  }
+  .share-spacer{
+    width:78px;
+    min-width:78px;
+  }
+  .btn-share-mini{
+    width:78px;
+    min-width:78px;
+    border:none;
+    border-radius:10px;
+    background:#000;
+    color:#fff;
+    font-size:11px;
+    line-height:1.05;
+    font-weight:900;
+    padding:8px 6px;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.18);
+  }
+  body.dark .btn-share-mini{
+    background:#fff;
+    color:#111;
+    box-shadow:0 2px 8px rgba(0,0,0,.7);
+  }
+  .modal-compartir{
+    width:96%;
+    max-width:440px;
+    max-height:92vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    text-align:left;
+    padding:16px;
+  }
+  .share-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:8px;
+  }
+  .share-title{
+    font-size:18px;
+    font-weight:900;
+    color:var(--text);
+    line-height:1.15;
+  }
+  .share-sub{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:4px;
+    line-height:1.25;
+    font-weight:700;
+  }
+  .share-close{
+    border:none;
+    background:transparent;
+    color:var(--red);
+    font-size:24px;
+    line-height:1;
+    font-weight:900;
+    cursor:pointer;
+    padding:0 3px;
+  }
+  .share-tools{
+    display:flex;
+    gap:8px;
+    margin:8px 0 10px;
+  }
+  .share-tool-btn{
+    flex:1;
+    border:none;
+    border-radius:10px;
+    padding:9px 8px;
+    font-size:12px;
+    font-weight:900;
+    cursor:pointer;
+    background:#e0e0e0;
+    color:#111;
+  }
+  body.dark .share-tool-btn{
+    background:#333;
+    color:#fff;
+  }
+  .share-list{
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    max-height:38vh;
+    padding-right:3px;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .share-row{
+    border:1px solid rgba(0,0,0,.10);
+    background:var(--card);
+    border-radius:13px;
+    padding:12px 10px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:default;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+  }
+  body.dark .share-row{
+    border-color:#444;
+    box-shadow:0 2px 8px rgba(0,0,0,.65);
+  }
+  .share-row.on{
+    border-color:var(--red);
+    box-shadow:0 0 0 2px rgba(244,67,54,.18);
+  }
+  .share-check{
+    width:32px;
+    height:32px;
+    border-radius:9px;
+    border:2px solid #999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-weight:900;
+    flex:0 0 32px;
+    background:transparent;
+    cursor:pointer;
+    touch-action:manipulation;
+    font-size:18px;
+  }
+  .share-row.on .share-check{
+    background:var(--red);
+    border-color:var(--red);
+  }
+  .share-info{
+    min-width:0;
+    flex:1;
+  }
+  .share-name{
+    font-size:12px;
+    font-weight:900;
+    color:var(--text);
+    margin-bottom:3px;
+  }
+  .share-nums{
+    font-size:16px;
+    font-weight:950;
+    letter-spacing:.4px;
+    color:var(--text);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .share-preview-label{
+    margin-top:12px;
+    margin-bottom:6px;
+    font-size:13px;
+    font-weight:900;
+    color:var(--text);
+  }
+  .share-preview{
+    width:100%;
+    min-height:86px;
+    resize:none;
+    border-radius:12px;
+    border:1px solid rgba(0,0,0,.12);
+    background:#f7f7f7;
+    color:#111;
+    padding:10px;
+    font-size:15px;
+    font-weight:900;
+    line-height:1.45;
+    user-select:text;
+    -webkit-user-select:text;
+  }
+  body.dark .share-preview{
+    background:#111;
+    color:#fff;
+    border-color:#444;
+  }
+  .share-status{
+    min-height:18px;
+    margin-top:7px;
+    font-size:12px;
+    color:var(--muted);
+    text-align:center;
+    font-weight:800;
+  }
+  .share-actions{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+  }
+  .share-action-copy,
+  .share-action-main{
+    flex:1;
+    border:none;
+    border-radius:12px;
+    padding:12px 10px;
+    color:#fff;
+    font-weight:900;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .share-action-copy{
+    background:var(--red);
+  }
+  .share-action-main{
+    background:#000;
+  }
+  .share-empty{
+    text-align:center;
+    color:var(--muted);
+    font-weight:800;
+    padding:14px 8px;
+  }
+
+  .list-item{
+    display:block;
+    padding:10px 10px 9px;
+    border-radius:12px;
+    background:#fff;
+    border:1px solid #ddd;
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+    margin-bottom:10px;
+    cursor:pointer;
+  }
+  body.dark .list-item{background:#202020;border-color:#444;box-shadow:0 2px 6px rgba(0,0,0,.9)}
   .list-item.win{background:#19f219!important;border-color:#11c711!important}
-  .list-item.lose{background:#ff4b3e!important;border-color:#ef3f31!important}
   .list-item.pending{background:#ffd54f!important;border-color:#fbc02d!important}
-  .list-item.win *, .list-item.lose *, .list-item.pending *{color:#111!important}
-  .item-main{width:100%;min-width:0}
-  .item-title{font-size:12px;font-weight:950;line-height:1.15;margin-bottom:2px}
-  .item-nums{font-size:clamp(15px,4.6vw,18px);font-weight:950;letter-spacing:.45px;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:clip}
-  .item-note{font-size:12px;font-weight:900;color:var(--muted);line-height:1.15;margin-top:2px}
-  .item-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:6px;flex-wrap:nowrap}
-  .item-detalles{font-size:13px;font-weight:950;color:#111!important;line-height:1}
-  .fav-btn{background:none;border:none;color:#111;font-size:18px;font-weight:950;cursor:pointer;padding:0 2px;min-width:34px;height:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-  .fav-btn.on{color:#111!important;text-shadow:0 1px 2px rgba(0,0,0,.18)}
-  .estado-carita{width:26px;height:26px;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center;color:#111;font-weight:900;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif}
+  .list-item.lose{background:#ff4b3e!important;border-color:#ef3f31!important}
+  .list-item.win *, .list-item.pending *, .list-item.lose *{color:#111!important}
+  .section-header.consulta{background:#fbc02d!important;color:#111!important}
+  .ball.consulta{background:#ffd54f!important;color:#111!important;border-color:#fbc02d!important}
+  .item-main{
+    width:100%;
+    min-width:0;
+  }
+  .item-title{
+    font-size:12px;
+    font-weight:900;
+    line-height:1.15;
+    margin-bottom:2px;
+  }
+  .item-nums{
+    font-size:clamp(15px,4.6vw,18px);
+    font-weight:950;
+    letter-spacing:.45px;
+    line-height:1.12;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:clip;
+  }
+  .item-plus{font-size:12px;font-weight:900;color:var(--muted);line-height:1.15;margin-top:2px}
+  .item-actions{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:6px;
+    flex-wrap:nowrap;
+  }
+  .item-detalles{
+    font-size:13px;
+    font-weight:900;
+    color:#111!important;
+    line-height:1;
+  }
+  #lista-jugadas.jugadas-scroll-box{
+    max-height:322px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    border:1px solid rgba(0,0,0,.32);
+    border-radius:8px;
+    padding:4px;
+    margin-top:10px!important;
+  }
+  body.dark #lista-jugadas.jugadas-scroll-box{
+    border-color:rgba(255,255,255,.32);
+  }
+  #lista-jugadas.jugadas-scroll-box .list-item:last-child{
+    margin-bottom:0;
+  }
+  .fav-btn{
+    background:none;
+    border:none;
+    color:#111;
+    font-size:18px;
+    font-weight:950;
+    cursor:pointer;
+    padding:0 2px;
+    min-width:34px;
+    height:24px;
+    line-height:1;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .fav-btn.on{
+    color:#111!important;
+    text-shadow:0 1px 2px rgba(0,0,0,.18);
+  }
+  .estado-carita{
+    width:26px;
+    height:26px;
+    font-size:20px;
+    line-height:1;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#111;
+    font-weight:900;
+    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;
+  }
+  .list-item.win .estado-carita,
+  .list-item.pending .estado-carita,
+  .list-item.lose .estado-carita,
+  .list-item.win .fav-btn,
+  .list-item.pending .fav-btn,
+  .list-item.lose .fav-btn{
+    color:#111!important;
+  }
+
   .icon-btn{background:none;border:none;font-size:20px;cursor:pointer}
   .icon-edit{color:#1976d2}
   .icon-del{color:var(--danger)}
 
   .screen{display:none}
   .screen.active{display:block}
-  .select{width:100%;padding:12px;border-radius:12px;border:1px solid #ccd3dc;font-weight:900;background:var(--card);color:var(--text);font-size:14px}
-  body.dark .select{border-color:#344150;background:#121923;color:#fff}
+  .select{
+    width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;
+    font-weight:800;background:var(--card);color:var(--text)
+  }
 
-  /* Modales */
-  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.52);display:none;align-items:center;justify-content:center;z-index:50;padding:10px}
-  .modal{background:var(--card);border-radius:16px;padding:16px;width:92%;max-width:390px;box-shadow:var(--shadow);color:var(--text)}
-  .modal-title{font-size:17px;font-weight:950;text-align:center;margin-bottom:8px}
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.45);
+    display:none;align-items:center;justify-content:center;z-index:50
+  }
+  .modal{
+    background:var(--card);border-radius:16px;padding:16px;width:92%;max-width:380px;
+    box-shadow:var(--shadow);color:var(--text)
+  }
+  .modal-title{font-size:17px;font-weight:900;text-align:center;margin-bottom:8px}
   .modal-buttons{display:flex;gap:8px;margin-top:12px}
-  .btn-modal{flex:1;padding:11px;border:none;border-radius:12px;font-weight:950;cursor:pointer}
+  .btn-modal{flex:1;padding:11px;border:none;border-radius:12px;font-weight:900;cursor:pointer}
   .btn-cancel{background:#e0e0e0;color:#222}
-  body.dark .btn-cancel{background:#334050;color:#fff}
+  body.dark .btn-cancel{background:#444;color:#fff}
   .btn-save{background:#000;color:#fff}
-  .input{width:100%;padding:10px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#111;text-align:center;font-size:15px;font-weight:800}
-  .error-msg{color:var(--danger);font-size:12px;text-align:center;min-height:16px;margin-top:5px;font-weight:800}
+  .input{
+    width:100%;padding:10px;border-radius:12px;border:1px solid #ccc;
+    background:#fff;color:#111;text-align:center;font-size:15px
+  }
 
-  /* Selector de números */
-  .picker-sheet{width:100%;max-width:480px;height:100vh;background:var(--bg);display:flex;flex-direction:column}
-  .picker-topbar{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:14px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-  .picker-title{font-weight:950;font-size:16px;color:var(--yellow)}
-  .picker-sub{font-size:12px;opacity:.95;margin-top:2px;font-weight:800;color:#fff}
-  .picker-close{background:none;border:none;color:var(--yellow);font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}
-  .picker-content{padding:12px 10px 14px;flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
-  .picker-selected-row{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px;margin-bottom:10px;text-align:center}
-  .picker-selected-title{font-size:13px;font-weight:950;margin-bottom:8px}
+  .picker-sheet{
+    width:100%;max-width:480px;height:100vh;background:var(--bg);
+    display:flex;flex-direction:column
+  }
+  .picker-topbar{
+    background:var(--red);color:#fff;padding:14px 14px;display:flex;align-items:center;
+    justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,.25)
+  }
+  .picker-title{font-weight:900;font-size:16px}
+  .picker-sub{font-size:12px;opacity:.95;margin-top:2px;font-weight:700}
+  .picker-close{background:none;border:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}
+  .picker-content{padding:12px 10px 14px;flex:1;overflow:auto}
+  .picker-selected-row{
+    background:var(--card);border-radius:14px;box-shadow:var(--shadow);
+    padding:12px;margin-bottom:10px;text-align:center
+  }
+  .picker-selected-title{font-size:13px;font-weight:900;margin-bottom:8px}
   .picker-selected-balls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:40px}
   .picker-grid{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px;margin-bottom:10px}
-  .picker-grid-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-  @media (min-width:380px){.picker-grid-inner{grid-template-columns:repeat(6,1fr)}}
-  .num-btn{border:none;border-radius:10px;padding:14px 0;font-weight:950;font-size:16px;cursor:pointer;background:#7f8b99;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-  body.dark .num-btn{background:#526173;box-shadow:0 2px 6px rgba(0,0,0,.9)}
-  .num-btn.selected{background:var(--ok)!important;color:#fff!important}
-  .picker-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:10px;font-weight:800}
+  .picker-grid-inner{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .picker-grid-plus{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .num-btn{
+    border:none;border-radius:10px;padding:14px 0;font-weight:900;font-size:16px;cursor:pointer;
+    background:#8b8b8b;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)
+  }
+  body.dark .num-btn{background:#6c6c6c;box-shadow:0 2px 6px rgba(0,0,0,.9)}
+  .num-btn.selected{background:var(--ok);color:#fff}
+  .num-btn.plus-btn.selected{background:#fbc02d;color:#111}
+  .picker-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:10px;font-weight:700}
   .picker-actions{padding:10px}
   .hidden{display:none!important}
 
-  /* Compartir */
-  .modal-compartir{width:96%;max-width:440px;max-height:92vh;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:16px}
-  .share-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
-  .share-title{font-size:18px;font-weight:950;color:var(--text);line-height:1.15}
-  .share-sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.25;font-weight:800}
-  .share-close{border:none;background:transparent;color:var(--blue);font-size:24px;line-height:1;font-weight:950;cursor:pointer;padding:0 3px}
-  body.dark .share-close{color:var(--yellow)}
-  .share-tools{display:flex;gap:8px;margin:8px 0 10px}
-  .share-tool-btn{flex:1;border:none;border-radius:10px;padding:9px 8px;font-size:12px;font-weight:950;cursor:pointer;background:#e0e6ef;color:#111}
-  body.dark .share-tool-btn{background:#334050;color:#fff}
-  .share-list{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:38vh;padding-right:3px;display:flex;flex-direction:column;gap:9px}
-  .share-row{border:1px solid rgba(0,0,0,.10);background:var(--card);border-radius:13px;padding:12px 10px;display:flex;align-items:center;gap:12px;cursor:default;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-  body.dark .share-row{border-color:#344150;box-shadow:0 2px 8px rgba(0,0,0,.65)}
-  .share-row.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,87,184,.18)}
-  body.dark .share-row.on{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,213,31,.20)}
-  .share-check{width:32px;height:32px;border-radius:9px;border:2px solid #999;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:950;flex:0 0 32px;background:transparent;cursor:pointer;touch-action:manipulation;font-size:18px}
-  .share-row.on .share-check{background:var(--blue);border-color:var(--blue);color:var(--yellow)}
-  .share-info{min-width:0;flex:1}
-  .share-name{font-size:12px;font-weight:950;color:var(--text);margin-bottom:3px}
-  .share-nums{font-size:16px;font-weight:950;letter-spacing:.4px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .share-preview-label{margin-top:12px;margin-bottom:6px;font-size:13px;font-weight:950;color:var(--text)}
-  .share-preview{width:100%;min-height:86px;resize:none;border-radius:12px;border:1px solid rgba(0,0,0,.12);background:#f7f7f7;color:#111;padding:10px;font-size:15px;font-weight:900;line-height:1.45;user-select:text;-webkit-user-select:text}
-  body.dark .share-preview{background:#10151c;color:#fff;border-color:#344150}
-  .share-status{min-height:18px;margin-top:7px;font-size:12px;color:var(--muted);text-align:center;font-weight:800}
-  .share-actions{display:flex;gap:8px;margin-top:10px}
-  .share-action-copy,.share-action-main{flex:1;border:none;border-radius:12px;padding:12px 10px;color:#fff;font-weight:950;cursor:pointer;font-size:14px}
-  .share-action-copy{background:var(--blue);color:var(--yellow)}
-  .share-action-main{background:#000;color:#fff}
-  .share-empty{text-align:center;color:var(--muted);font-weight:900;padding:14px 8px}
-
-  .toast{position:fixed;left:50%;bottom:calc(var(--navH) + 14px);transform:translateX(-50%);background:#000;color:#fff;padding:10px 12px;border-radius:12px;font-size:14px;display:none;z-index:10000;max-width:92%;text-align:center;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .toast{
+    position:fixed;left:50%;bottom:calc(var(--navH) + 14px);transform:translateX(-50%);
+    background:#000;color:#fff;padding:10px 12px;border-radius:12px;font-size:14px;
+    display:none;z-index:10000;max-width:92%;text-align:center
+  }
   .toast.show{display:block}
-
-  /* ===== ACCESIBILIDAD / WEBVIEW ANDROID =====
-     Mantiene el comportamiento táctil limpio como en Loto Plus y Quini 6:
-     sin resaltado celeste al tocar botones, pero permitiendo copiar texto en inputs/selects/preview.
-  */
+.card:last-child{margin-bottom:20px;}
+  /* ===== QUITAR CUADRITO CELESTE / SELECCIÓN VISUAL EN CELULAR ===== */
   html, body,
   .app, .content, .phone, .main, .card, .section, .section-header, .section-body,
   .ball, .badge, .list-item, .item-actions, .nav, .nav button,
@@ -251,6 +597,8 @@
     outline: none;
   }
 
+  /* Sin gesto de recarga del navegador; desplazamiento normal conservado. */
+  html, body, .tab { overscroll-behavior-y: none; }
 </style>
 </head>
 <body>
@@ -260,10 +608,10 @@
       <div class="phone">
         <header class="header">
           <div class="inner">
-            <div class="title">Brinco</div>
+            <div class="title">Loto Plus</div>
             <div class="sub" id="sub-ultimo">Último sorteo</div>
           </div>
-          <button class="btn-theme" type="button" aria-label="Cambiar tema">🌙</button>
+          <button class="btn-theme" type="button" id="btn-theme">🌙</button>
         </header>
         <main class="main">
           <section id="ultimo-screen-main" class="screen active">
@@ -271,8 +619,12 @@
               <div class="date" id="ultimo-fecha"></div>
               <div class="draw" id="ultimo-nro"></div>
               <div class="row-center"><div class="badge" id="ultimo-pozo"></div></div>
+
               <div class="sections" id="ultimo-secciones"></div>
-              <div style="margin-top:12px"><button class="btn-big yellow" id="btn-ultimo-detalles">DETALLES</button></div>
+
+              <div style="margin-top:12px">
+                <button class="btn-big" id="btn-ultimo-detalles">DETALLES</button>
+              </div>
             </section>
           </section>
 
@@ -282,8 +634,12 @@
               <div class="draw" id="detalle-nro"></div>
               <div id="detalle-tablas"></div>
               <div class="small center" style="margin-top:10px" id="detalle-nota"></div>
-              <div style="margin-top:12px"><button class="btn-big yellow" id="btn-ultimo-volver">VOLVER</button></div>
+              <div style="margin-top:12px">
+                <button class="btn-big" id="btn-ultimo-volver">VOLVER</button>
+              </div>
             </section>
+
+            
           </section>
         </main>
       </div>
@@ -293,10 +649,10 @@
       <div class="phone">
         <header class="header">
           <div class="inner">
-            <div class="title">Brinco</div>
+            <div class="title">Loto Plus</div>
             <div class="sub" id="sub-jugadas">Controlar jugadas</div>
           </div>
-          <button class="btn-theme" type="button" aria-label="Cambiar tema">🌙</button>
+          <button class="btn-theme" type="button">🌙</button>
         </header>
         <main class="main">
           <section id="jug-screen-main" class="screen active">
@@ -308,15 +664,18 @@
               </div>
               <div id="lista-jugadas" style="margin-top:10px"></div>
               <button class="btn-danger" id="btn-borrar-todas" style="margin-top:10px">Borrar TODAS las jugadas</button>
-              <button class="btn-add yellow" id="btn-agregar-jugada" style="margin-top:10px">Agregar jugada</button>
+              <button class="btn-add" id="btn-agregar-jugada" style="margin-top:10px">Agregar jugada</button>
               <button class="btn-secondary" id="btn-ir-ultimos" style="margin-top:10px">Últimos 10 sorteos</button>
             </section>
           </section>
 
           <section id="jug-screen-detalle" class="screen">
             <section class="card">
-              <button class="btn-secondary" id="btn-volver-jugadas">← Mis jugadas</button>
+              <div class="btn-row" style="align-items:center">
+                <button class="btn-secondary" id="btn-volver-jugadas">← Mis jugadas</button>
+              </div>
               <h2 class="title2" id="detalle-jugada-titulo" style="margin-top:10px"></h2>
+              <div class="small center" id="detalle-jugada-plus-label" style="margin-top:4px"></div>
               <div class="section-body" id="detalle-jugada-bolas" style="margin-top:8px"></div>
               <div id="detalle-jugada-ultimo" style="margin-top:12px"></div>
             </section>
@@ -326,19 +685,21 @@
             <section class="card">
               <button class="btn-secondary" id="btn-volver-ultimos">← Volver</button>
               <h2 class="title2" style="margin-top:10px">Últimos 10 sorteos</h2>
-              <div class="small center" style="margin-top:8px;line-height:1.45">Elegí una jugada guardada o tocá “Elegir números” para controlar contra un sorteo.</div>
-
               <div style="margin-top:12px">
-                <div class="small" style="font-weight:950;margin-bottom:6px">Elegí una jugada</div>
-                <select id="ultimos-select-jugada" class="select"><option value="">— Seleccionar —</option></select>
-                <button class="btn-add yellow" id="btn-ultimos-custom" style="margin-top:10px">Elegir números</button>
+                <div class="small" style="font-weight:900;margin-bottom:6px">Elegí una jugada (opcional)</div>
+                <select id="ultimos-select-jugada" class="select">
+                  <option value="">— Ver sin jugada —</option>
+                </select>
+                <button class="btn-add" id="btn-ultimos-custom" style="margin-top:10px">Elegir números</button>
                 <div id="ultimos-pick" class="section-body" style="margin-top:10px"></div>
+                <div class="small center" id="ultimos-plus-label"></div>
               </div>
 
               <div style="margin-top:14px">
-                <div class="small" style="font-weight:950;margin-bottom:6px">Sorteo</div>
+                <div class="small" style="font-weight:900;margin-bottom:6px">Sorteo</div>
                 <select id="ultimos-select-sorteo" class="select"></select>
               </div>
+
               <div id="ultimos-resultado" style="margin-top:14px"></div>
             </section>
           </section>
@@ -350,10 +711,10 @@
       <div class="phone">
         <header class="header">
           <div class="inner">
-            <div class="title">Brinco</div>
+            <div class="title">Loto Plus</div>
             <div class="sub">WhatsApp</div>
           </div>
-          <button class="btn-theme" type="button" aria-label="Cambiar tema">🌙</button>
+          <button class="btn-theme" type="button">🌙</button>
         </header>
         <main class="main">
           <section class="card">
@@ -363,7 +724,7 @@
                 ¡Hola! Consultanos para recibir más información sobre cómo realizar tu jugada vía WhatsApp.
               </p>
 
-              <div style="background:rgba(0,87,184,.08);border-radius:12px;padding:10px 12px;font-weight:950;line-height:1.8">
+              <div style="background:rgba(0,0,0,.06);border-radius:12px;padding:10px 12px;font-weight:900;line-height:1.8">
                 Loto Plus<br>
                 Quini 6<br>
                 Telekino<br>
@@ -377,10 +738,8 @@
               </p>
             </div>
 
-            <a class="btn-add yellow"
-               href="https://wa.me/5492993259591?text=Hola%2C%20me%20pueden%20pasar%20informaci%C3%B3n"
-               target="_blank"
-               rel="noopener"
+            <a class="btn-add"
+               href="whatsapp://send?text=Hola%21%20Vengo%20de%20la%20App%20del%20Loto%20Plus%2C%20me%20podrian%20pasar%20informacion.&phone=5492993259591"
                style="display:block;text-align:center;text-decoration:none;margin-top:14px">
                Contactar por WhatsApp
             </a>
@@ -393,17 +752,20 @@
       <div class="phone">
         <header class="header">
           <div class="inner">
-            <div class="title">Brinco</div>
+            <div class="title">Loto Plus</div>
             <div class="sub">Ruleta</div>
           </div>
-          <button class="btn-theme" type="button" aria-label="Cambiar tema">🌙</button>
+          <button class="btn-theme" type="button">🌙</button>
         </header>
         <main class="main">
           <section class="card">
-            <h2 class="title2">Generador Brinco</h2>
-            <div class="small center" style="margin-top:8px">Genera 6 números distintos del 00 al 39.</div>
+            <h2 class="title2">Generador Loto Plus</h2>
+            <div class="small center" style="margin-top:8px">
+              Genera 6 números distintos del 00 al 45 y un Número Plus del 0 al 9.
+            </div>
             <div class="section-body" id="ruleta-bolas" style="margin-top:12px"></div>
-            <button class="btn-add yellow" id="btn-ruleta-generar" style="margin-top:12px">Generar jugada</button>
+            <div class="small center" id="ruleta-plus-label"></div>
+            <button class="btn-add" id="btn-ruleta-generar" style="margin-top:12px">Generar jugada</button>
             <button class="btn-secondary" id="btn-ruleta-guardar" style="margin-top:10px">Guardar en Mis jugadas</button>
           </section>
         </main>
@@ -419,856 +781,1974 @@
   </nav>
 </div>
 
-<!-- SELECTOR DE NÚMEROS -->
-<div class="modal-overlay" id="picker-overlay">
+<div class="modal-overlay" id="modal-name">
+  <div class="modal">
+    <div class="modal-title" id="modal-name-title">Guardar jugada</div>
+    <input class="input" id="input-name" type="text" placeholder="Nombre de la jugada" />
+    <div class="modal-buttons">
+      <button class="btn-modal btn-cancel" id="btn-name-cancel">Cancelar</button>
+      <button class="btn-modal btn-save" id="btn-name-save">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-editar">
+  <div class="modal">
+    <div class="modal-title">Editar jugada</div>
+    <div class="small center" style="margin-bottom:8px">Podés cambiar el nombre, los números y el Plus.</div>
+    <input class="input" id="input-editar-nombre" type="text" placeholder="Nombre de la jugada" />
+    <div class="small center" style="font-weight:900;margin-top:10px">Jugada seleccionada</div>
+    <div class="section-body" id="editar-preview" style="margin-top:6px"></div>
+    <button class="btn-add" id="btn-editar-cambiar" style="margin-top:10px">Cambiar números</button>
+    <div class="modal-buttons">
+      <button class="btn-modal btn-cancel" id="btn-editar-cancelar">Cancelar</button>
+      <button class="btn-modal btn-save" id="btn-editar-guardar">Actualizar jugada</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-compartir-jugadas">
+  <div class="modal modal-compartir">
+    <div class="share-head">
+      <div>
+        <div class="share-title">Compartir jugadas</div>
+        <div class="share-sub">Seleccioná una o varias jugadas. Se enviarán una por línea, listas para mandar por WhatsApp.</div>
+      </div>
+      <button class="share-close" id="btn-cerrar-compartir-jugadas" type="button">✕</button>
+    </div>
+
+    <div class="share-tools">
+      <button class="share-tool-btn" id="btn-compartir-todas-jugadas" type="button">Seleccionar todas</button>
+      <button class="share-tool-btn" id="btn-limpiar-compartir-jugadas" type="button">Limpiar</button>
+    </div>
+
+    <div class="share-list" id="lista-compartir-jugadas"></div>
+
+    <div class="share-preview-label">Texto que se va a compartir</div>
+    <textarea class="share-preview" id="texto-compartir-jugadas" readonly placeholder="Seleccioná una o más jugadas"></textarea>
+    <div class="share-status" id="estado-compartir-jugadas"></div>
+
+    <div class="share-actions">
+      <button class="share-action-copy" id="btn-copiar-compartir-jugadas" type="button">Copiar</button>
+      <button class="share-action-main" id="btn-enviar-compartir-jugadas" type="button">Compartir</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal">
+    <div class="modal-title" id="confirm-title">Confirmar</div>
+    <div class="small center" id="confirm-text" style="margin-top:8px"></div>
+    <div class="modal-buttons">
+      <button class="btn-modal btn-cancel" id="btn-confirm-cancel">No</button>
+      <button class="btn-modal btn-save" id="btn-confirm-ok">Sí</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-picker">
   <div class="picker-sheet">
     <div class="picker-topbar">
       <div>
-        <div class="picker-title" id="picker-title">Elegí tus 6 números</div>
-        <div class="picker-sub" id="picker-sub">Tocá para marcar / desmarcar</div>
+        <div class="picker-title" id="picker-title">Elegí tu jugada</div>
+        <div class="picker-sub">Marcá 6 números y 1 Número Plus</div>
       </div>
-      <button class="picker-close" id="picker-close" aria-label="Cerrar">✕</button>
+      <button class="picker-close" id="picker-close" type="button">✕</button>
     </div>
     <div class="picker-content">
       <div class="picker-selected-row">
         <div class="picker-selected-title" id="picker-count">Seleccionados: 0 / 6</div>
         <div class="picker-selected-balls" id="picker-selected-balls"></div>
+        <div class="small center" id="picker-plus-view" style="margin-top:8px"></div>
       </div>
+
       <div class="picker-grid">
-        <div class="picker-grid-inner" id="picker-grid"></div>
-        <div class="picker-hint">Cuando elijas 6 números, se cierra solo ✅</div>
+        <div class="small center" style="font-weight:900;margin-bottom:8px">Números principales</div>
+        <div class="picker-grid-inner" id="picker-grid-main"></div>
+        <div class="picker-hint">Necesitás 6 números distintos</div>
+      </div>
+
+      <div class="picker-grid">
+        <div class="small center" style="font-weight:900;margin-bottom:8px">Número Plus</div>
+        <div class="picker-grid-plus" id="picker-grid-plus"></div>
+        <div class="picker-hint">Elegí un Plus del 0 al 9</div>
       </div>
     </div>
-    <div class="picker-actions"><button class="btn-big yellow" id="picker-cancel">Cerrar</button></div>
-  </div>
-</div>
-
-<!-- MODAL GUARDAR -->
-<div class="modal-overlay" id="modal-guardar">
-  <div class="modal">
-    <div class="modal-title">Guardar jugada</div>
-    <div class="small center" style="margin-bottom:8px">Elegí un nombre para esta jugada.</div>
-    <input class="input" id="input-guardar-nombre" type="text" maxlength="35" />
-    <div id="guardar-error" class="error-msg"></div>
-    <div class="section-body" id="guardar-preview"></div>
-    <div class="modal-buttons">
-      <button class="btn-modal btn-cancel" id="guardar-cancelar">Cancelar</button>
-      <button class="btn-modal btn-save" id="guardar-confirmar">Guardar</button>
+    <div class="picker-actions">
+      <button class="btn-add" id="picker-save">Actualizar jugada</button>
+      <button class="btn-secondary" id="picker-cancel" style="margin-top:10px">Cerrar</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL EDITAR -->
-<div class="modal-overlay" id="modal-editar">
-  <div class="modal">
-    <div class="modal-title">Editar jugada</div>
-    <input class="input" id="input-editar-nombre" type="text" maxlength="35" />
-    <div class="section-body" id="editar-preview"></div>
-    <button class="btn-secondary" id="editar-cambiar-numeros" style="margin-top:8px">Cambiar números</button>
-    <div id="editar-error" class="error-msg"></div>
-    <div class="modal-buttons">
-      <button class="btn-modal btn-cancel" id="editar-cancelar">Cancelar</button>
-      <button class="btn-modal btn-save" id="editar-confirmar">Guardar</button>
-    </div>
-  </div>
-</div>
+<div class="toast" id="toast"></div>
 
-<!-- MODAL CONFIRMAR -->
-<div class="modal-overlay" id="modal-confirmar">
-  <div class="modal">
-    <div class="modal-title" id="confirmar-titulo">Confirmar</div>
-    <div class="small center" id="confirmar-texto" style="line-height:1.4"></div>
-    <div class="modal-buttons">
-      <button class="btn-modal btn-cancel" id="confirmar-cancelar">Cancelar</button>
-      <button class="btn-modal btn-save" id="confirmar-aceptar">Aceptar</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL COMPARTIR -->
-<div class="modal-overlay" id="modal-compartir">
-  <div class="modal modal-compartir">
-    <div class="share-head">
-      <div>
-        <div class="share-title">Compartir jugadas</div>
-        <div class="share-sub">Seleccioná una o varias jugadas. Las favoritas aparecen primero.</div>
-      </div>
-      <button class="share-close" id="share-close">✕</button>
-    </div>
-    <div class="share-tools">
-      <button class="share-tool-btn" id="share-all">Seleccionar todo</button>
-      <button class="share-tool-btn" id="share-none">Quitar selección</button>
-    </div>
-    <div class="share-list" id="share-list"></div>
-    <div class="share-preview-label">Vista previa</div>
-    <textarea class="share-preview" id="share-preview" readonly></textarea>
-    <div class="share-status" id="share-status"></div>
-    <div class="share-actions">
-      <button class="share-action-copy" id="share-copy">Copiar</button>
-      <button class="share-action-main" id="share-wpp">WhatsApp</button>
-    </div>
-  </div>
-</div>
-
-<div id="toast" class="toast"></div>
-
-<script>
+<script id="loto-app-script">
 (function(){
   "use strict";
 
-  const STORAGE_TEMA = "brinco_tema_global";
-  const STORAGE_JUGADAS = "brinco_mis_jugadas_v1";
-  const MAX_NUM = 39;
-  const PICK_COUNT = 6;
+  // Firma del HTML publicado, antes de cualquier cambio en el DOM.
+  let versionActualLoto = null;
 
-  const ULTIMOS = [
-    {
-      nro:"1382", fecha:"Domingo 29/11/2026", fechaCorta:"29/11/2026", proximo:"Domingo 06/12/2026", pozo:"$ 900.000.000",
-      brinco:["01","03","08","10","26","35"], junior:["01","10","13","14","26","35"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"7", premio:"$ 960.644,89"},
-        {aciertos:"4", ganadores:"311", premio:"$ 7.135,34"},
-        {aciertos:"3", ganadores:"4.686", premio:"$ 2.080,44"},
-        {aciertos:"Estímulo", ganadores:"Vacante", premio:"-"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"6", premio:"$ 5.602.003,54", pozo:"$ 33.612.021,23"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    },
-    {
-      nro:"1381", fecha:"Domingo 22/11/2026", fechaCorta:"22/11/2026", proximo:"Domingo 29/11/2026", pozo:"$ 850.000.000",
-      brinco:["06","26","31","34","35","39"], junior:["01","07","16","22","29","30"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"2", premio:"$ 3.386.006,64"},
-        {aciertos:"4", ganadores:"162", premio:"$ 13.794,84"},
-        {aciertos:"3", ganadores:"2.980", premio:"$ 2.080,44"},
-        {aciertos:"Estímulo", ganadores:"Vacante", premio:"-"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"18", premio:"$ 1.880.524,55", pozo:"$ 33.849.441,95"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    },
-    {
-      nro:"1380", fecha:"Domingo 15/11/2026", fechaCorta:"15/11/2026", proximo:"Domingo 22/11/2026", pozo:"$ 810.000.000",
-      brinco:["06","09","16","28","33","34"], junior:["01","03","11","25","28","36"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"19", premio:"$ 347.332,26"},
-        {aciertos:"4", ganadores:"261", premio:"$ 8.343,96"},
-        {aciertos:"3", ganadores:"4.068", premio:"$ 2.080,44"},
-        {aciertos:"Estímulo", ganadores:"Vacante", premio:"-"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"9", premio:"$ 3.665.134,58", pozo:"$ 32.986.211,18"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    },
-    {
-      nro:"1379", fecha:"Domingo 08/11/2026", fechaCorta:"08/11/2026", proximo:"Domingo 15/11/2026", pozo:"$ 760.000.000",
-      brinco:["09","17","20","24","36","37"], junior:["00","07","19","29","32","34"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"1", premio:"$ 6.622.417,09"},
-        {aciertos:"4", ganadores:"273", premio:"$ 8.005,12"},
-        {aciertos:"3", ganadores:"3.886", premio:"$ 2.080,44"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"5", premio:"$ 6.620.339,14", pozo:"$ 33.101.695,71"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    },
-    {
-      nro:"1378", fecha:"Domingo 01/11/2026", fechaCorta:"01/11/2026", proximo:"Domingo 08/11/2026", pozo:"$ 720.000.000",
-      brinco:["05","10","15","23","27","38"], junior:["03","12","18","22","25","39"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"14", premio:"$ 473.625,99"},
-        {aciertos:"4", ganadores:"347", premio:"$ 6.305,91"},
-        {aciertos:"3", ganadores:"4.953", premio:"$ 2.080,44"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"11", premio:"$ 3.013.037,85", pozo:"$ 33.143.416,38"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    },
-    {
-      nro:"1377", fecha:"Domingo 25/10/2026", fechaCorta:"25/10/2026", proximo:"Domingo 01/11/2026", pozo:"$ 670.000.000",
-      brinco:["22","23","25","32","34","36"], junior:["00","09","16","18","34","38"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"5", premio:"$ 1.332.236,43"},
-        {aciertos:"4", ganadores:"170", premio:"$ 12.930,53"},
-        {aciertos:"3", ganadores:"3.350", premio:"$ 1.500,00"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"2", premio:"$ 16.647.730,14", pozo:"$ 33.295.460,27"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    },
-    {
-      nro:"1376", fecha:"Domingo 18/10/2026", fechaCorta:"18/10/2026", proximo:"Domingo 25/10/2026", pozo:"$ 630.000.000",
-      brinco:["07","22","26","33","34","39"], junior:["05","12","20","23","30","38"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"5", premio:"$ 1.313.150,76"},
-        {aciertos:"4", ganadores:"347", premio:"$ 6.244,09"},
-        {aciertos:"3", ganadores:"5.156", premio:"$ 1.500,00"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"13", premio:"$ 2.524.497,56", pozo:"$ 32.818.468,28"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    },
-    {
-      nro:"1375", fecha:"Domingo 11/10/2026", fechaCorta:"11/10/2026", proximo:"Domingo 18/10/2026", pozo:"$ 580.000.000",
-      brinco:["08","13","20","28","29","35"], junior:["02","04","13","21","33","39"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"6", premio:"$ 1.104.015,84"},
-        {aciertos:"4", ganadores:"261", premio:"$ 8.375,29"},
-        {aciertos:"3", ganadores:"4.380", premio:"$ 1.500,00"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"25", premio:"$ 1.324.403,31", pozo:"$ 33.110.082,86"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    },
-    {
-      nro:"1374", fecha:"Domingo 04/10/2026", fechaCorta:"04/10/2026", proximo:"Domingo 11/10/2026", pozo:"$ 540.000.000",
-      brinco:["01","02","08","13","22","31"], junior:["01","05","13","24","25","30"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"10", premio:"$ 658.636,26"},
-        {aciertos:"4", ganadores:"536", premio:"$ 4.055,04"},
-        {aciertos:"3", ganadores:"6.100", premio:"$ 1.500,00"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"9", premio:"$ 3.657.942,18", pozo:"$ 32.921.479,62"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    },
-    {
-      nro:"1373", fecha:"Domingo 27/09/2026", fechaCorta:"27/09/2026", proximo:"Domingo 04/10/2026", pozo:"$ 490.000.000",
-      brinco:["05","20","21","26","32","38"], junior:["02","04","11","23","28","35"],
-      premiosBrinco:[
-        {aciertos:"6", ganadores:"Vacante*", premio:"-"},
-        {aciertos:"5", ganadores:"7", premio:"$ 936.127,07"},
-        {aciertos:"4", ganadores:"225", premio:"$ 9.610,90"},
-        {aciertos:"3", ganadores:"4.150", premio:"$ 1.500,00"}
-      ],
-      premiosJunior:[{aciertos:"5", ganadores:"12", premio:"$ 2.729.513,90", pozo:"$ 32.754.166,83"}],
-      nota:"*Dicho pozo pasa a incrementar el primer premio del concurso siguiente según artículo 33º del reglamento."
-    }
-  ];
-  const ULTIMO = ULTIMOS[0];
 
-  const $ = id => document.getElementById(id);
-  const pad = n => String(n).padStart(2,"0");
-  const clone = arr => (arr || []).slice();
-  const sortedNums = nums => clone(nums).map(n => pad(parseInt(n,10))).sort((a,b)=>parseInt(a,10)-parseInt(b,10));
-  const keyNums = nums => sortedNums(nums).join("-");
-  const numsText = nums => sortedNums(nums).join("-");
-  const validNums = nums => Array.isArray(nums) && nums.length === PICK_COUNT && (new Set(nums.map(n=>pad(parseInt(n,10))))).size === PICK_COUNT && nums.every(n => parseInt(n,10) >= 0 && parseInt(n,10) <= MAX_NUM);
-  const hitCount = (a,b) => a.filter(n => b.includes(n)).length;
-
-  function obtenerFechaHoy(){
-    const d = new Date();
-    const dia = String(d.getDate()).padStart(2,"0");
-    const mes = String(d.getMonth()+1).padStart(2,"0");
-    const anio = d.getFullYear();
-    return dia + "-" + mes + "-" + anio;
+  // Evita el cuadro celeste / selección larga en botones y zonas visuales.
+  // Se dejan libres inputs, selects y textarea para escribir o copiar cuando corresponda.
+  function esCampoEditableTap(el){
+    return !!(el && el.closest && el.closest("input, textarea, select, [contenteditable='true'], .share-preview"));
   }
 
-  function fechaDesdeTimestamp(ts){
-    const n = Number(ts || 0);
-    if(!n || !isFinite(n)) return "";
-    const d = new Date(n);
-    if(isNaN(d.getTime())) return "";
-    const dia = String(d.getDate()).padStart(2,"0");
-    const mes = String(d.getMonth()+1).padStart(2,"0");
-    const anio = d.getFullYear();
-    return dia + "-" + mes + "-" + anio;
+  ["contextmenu", "selectstart", "dragstart"].forEach(function(evt){
+    document.addEventListener(evt, function(e){
+      if(!esCampoEditableTap(e.target)){
+        e.preventDefault();
+      }
+    }, {passive:false});
+  });
+
+  const STORAGE_THEME = "lotoplus_tema_v1";
+  const STORAGE_JUGADAS = "lotoplus_mis_jugadas_v1";
+
+  const HISTORIAL_COMPLETO = [
+{
+  fechaTexto:"28/11/2026",
+  numeroSorteo:"3939",
+  pozoAcumuladoTexto:"$ 23.449.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["00","07","21","23","42","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.878.300.293"},{aciertos:"5", ganadores:"4", premio:"$ 5.432.382"},{aciertos:"4", ganadores:"246", premio:"$ 17.666"}]},
+    {nombre:"Match", numeros:["00","16","22","23","33","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.746.200.919"},{aciertos:"5", ganadores:"8", premio:"$ 2.716.191"},{aciertos:"4", ganadores:"291", premio:"$ 14.934"}]},
+    {nombre:"Desquite", numeros:["02","05","11","36","39","40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 100.000.000"}]},
+    {nombre:"Sale o Sale", numeros:["05","09","10","22","40","45"], ganadores:[{aciertos:"5", ganadores:"3", premio:"$ 18.656.667"}]}
+  ]
+},
+
+{
+  fechaTexto:"25/11/2026",
+  numeroSorteo:"3938",
+  pozoAcumuladoTexto:"$ 23.156.000.000",
+  numeroPlus:"0",
+  juegos:[
+    {nombre:"Tradicional", numeros:["06","07","13","21","28","30"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.828.656.489"},{aciertos:"5", ganadores:"20", premio:"$ 801.832"},{aciertos:"4", ganadores:"689", premio:"$ 4.655"}]},
+    {nombre:"Match", numeros:["02","03","04","11","12","20"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.696.557.115"},{aciertos:"5", ganadores:"10", premio:"$ 1.603.663"},{aciertos:"4", ganadores:"701", premio:"$ 4.575"}]},
+    {nombre:"Desquite", numeros:["00","04","07","11","33","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 100.000.000"}]},
+    {nombre:"Sale o Sale", numeros:["00","09","14","28","29","44"], ganadores:[{aciertos:"5", ganadores:"2", premio:"$ 20.653.241"}]}
+  ]
+},
+
+{
+  fechaTexto:"21/11/2026",
+  numeroSorteo:"3937",
+  pozoAcumuladoTexto:"$ 22.759.000.000",
+  numeroPlus:"9",
+  juegos:[
+    {nombre:"Tradicional", numeros:["09","10","14","17","30","34"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.794.535.117"},{aciertos:"5", ganadores:"9", premio:"$ 2.448.494"},{aciertos:"4", ganadores:"469", premio:"$ 9.397"}]},
+    {nombre:"Match", numeros:["08","18","20","21","26","29"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.662.435.743"},{aciertos:"5", ganadores:"12", premio:"$ 1.836.371"},{aciertos:"4", ganadores:"646", premio:"$ 6.822"}]},
+    {nombre:"Desquite", numeros:["11","12","17","18","20","25"], ganadores:[{aciertos:"6", ganadores:"1", premio:"$ 3.198.984.443"}]},
+    {nombre:"Sale o Sale", numeros:["03","07","08","14","32","44"], ganadores:[{aciertos:"5", ganadores:"15", premio:"$ 3.784.037"}]}
+  ]
+},
+
+{
+  fechaTexto:"18/11/2026",
+  numeroSorteo:"3936",
+  pozoAcumuladoTexto:"$ 31.897.000.000",
+  numeroPlus:"7",
+  juegos:[
+    {nombre:"Tradicional", numeros:["10","11","13","16","33","34"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.744.316.984"},{aciertos:"5", ganadores:"3", premio:"$ 5.592.490"},{aciertos:"4", ganadores:"273", premio:"$ 12.291"}]},
+    {nombre:"Match", numeros:["00","09","14","21","25","29"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.612.217.610"},{aciertos:"5", ganadores:"5", premio:"$ 7.797.200"},{aciertos:"4", ganadores:"308", premio:"$ 10.894"}]},
+    {nombre:"Desquite", numeros:["07","09","11","15","23","28"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.149.630.013"}]},
+    {nombre:"Sale o Sale", numeros:["07","16","17","25","26","34"], ganadores:[{aciertos:"5", ganadores:"11", premio:"$ 3.928.609"}]}
+  ]
+},
+
+{
+  fechaTexto:"14/11/2026",
+  numeroSorteo:"3935",
+  pozoAcumuladoTexto:"$ 31.555.000.000",
+  numeroPlus:"7",
+  juegos:[
+    {nombre:"Tradicional", numeros:["06","16","18","21","32","41"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.708.410.661"},{aciertos:"5", ganadores:"22", premio:"$ 1.009.479"},{aciertos:"4", ganadores:"863", premio:"$ 5.147"}]},
+    {nombre:"Match", numeros:["10","31","36","38","39","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.576.311.287"},{aciertos:"5", ganadores:"Vacante", premio:"$ 22.208.531"},{aciertos:"4", ganadores:"123", premio:"$ 36.111"}]},
+    {nombre:"Desquite", numeros:["00","03","07","17","19","36"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.114.341.243"}]},
+    {nombre:"Sale o Sale", numeros:["11","14","20","26","32","35"], ganadores:[{aciertos:"5", ganadores:"30", premio:"$ 1.906.793"}]}
+  ]
+},
+
+{
+  fechaTexto:"11/11/2026",
+  numeroSorteo:"3934",
+  pozoAcumuladoTexto:"$ 31.107.000.000",
+  numeroPlus:"2",
+  juegos:[
+    {nombre:"Tradicional", numeros:["03","05","23","28","30","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.657.457.217"},{aciertos:"5", ganadores:"8", premio:"$ 1.939.662"},{aciertos:"4", ganadores:"310", premio:"$ 10.011"}]},
+    {nombre:"Match", numeros:["01","15","29","38","40","41"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.525.357.843"},{aciertos:"5", ganadores:"2", premio:"$ 7.758.650"},{aciertos:"4", ganadores:"163", premio:"$ 19.040"}]},
+    {nombre:"Desquite", numeros:["01","20","22","26","28","34"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.064.264.149"}]},
+    {nombre:"Sale o Sale", numeros:["03","16","32","35","37","38"], ganadores:[{aciertos:"5", ganadores:"2", premio:"$ 19.984.401"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"07/11/2026",
+  numeroSorteo:"3933",
+  pozoAcumuladoTexto:"$ 30.791.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["05","15","28","29","34","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.628.044.269"},{aciertos:"5", ganadores:"11", premio:"$ 3.266.483"},{aciertos:"4", ganadores:"388", premio:"$ 18.521"}]},
+    {nombre:"Match", numeros:["04","11","22","37","40","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.495.944.896"},{aciertos:"5", ganadores:"16", premio:"$ 2.245.707"},{aciertos:"4", ganadores:"641", premio:"$ 11.211"}]},
+    {nombre:"Desquite", numeros:["21","24","25","26","36","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.035.163.506"}]},
+    {nombre:"Sale o Sale", numeros:["03","11","12","30","36","43"], ganadores:[{aciertos:"5", ganadores:"7", premio:"$ 466.613.830"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"04/11/2026",
+  numeroSorteo:"3932",
+  pozoAcumuladoTexto:"$ 30.070.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["04","12","14","19","42","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.543.483.619"},{aciertos:"5", ganadores:"6", premio:"$ 2.749.953"},{aciertos:"4", ganadores:"173", premio:"$ 19.075"}]},
+    {nombre:"Match", numeros:["07","08","19","29","35","36"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.411.384.245"},{aciertos:"5", ganadores:"6", premio:"$ 2.749.953"},{aciertos:"4", ganadores:"403", premio:"$ 8.188"}]},
+    {nombre:"Desquite", numeros:["03","17","19","20","24","41"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.953.992.909"}]},
+    {nombre:"Sale o Sale", numeros:["04","07","12","34","38","43"], ganadores:[{aciertos:"5", ganadores:"7", premio:"$ 6.071.324"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"31/10/2026",
+  numeroSorteo:"3931",
+  pozoAcumuladoTexto:"$ 29.735.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["02", "08", "20", "24", "30", "40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.508.100.826"},{aciertos:"5", ganadores:"12", premio:"$ 1.796.117"},{aciertos:"4", ganadores:"448", premio:"$ 9.622"}]},
+    {nombre:"Match", numeros:["09", "14", "16", "19", "27", "42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.376.001.452"},{aciertos:"5", ganadores:"12", premio:"$ 1.796.117"},{aciertos:"4", ganadores:"497", premio:"$ 8.673"}]},
+    {nombre:"Desquite", numeros:["06", "13", "17", "36", "41", "42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.919.218.666"}]},
+    {nombre:"Sale o Sale", numeros:["02", "09", "26", "29", "33", "41"], ganadores:[{aciertos:"5", ganadores:"17", premio:"$ 3.265.668"}]}
+  ]
+},
+
+
+
+{
+  fechaTexto:"28/10/2026",
+  numeroSorteo:"3930",
+  pozoAcumuladoTexto:"$ 29.300.000.000",
+  numeroPlus:"3",
+  juegos:[
+    {nombre:"Tradicional", numeros:["03","04","05","11","24","37"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.458.912.656"},{aciertos:"5", ganadores:"13", premio:"$ 1.240.199"},{aciertos:"4", ganadores:"439", premio:"$ 7.345"}]},
+    {nombre:"Match", numeros:["00","02","20","23","32","37"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.326.813.282"},{aciertos:"5", ganadores:"8", premio:"$ 2.015.323"},{aciertos:"4", ganadores:"270", premio:"$ 11.943"}]},
+    {nombre:"Desquite", numeros:["16","18","24","25","27","31"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.870.876.483"}]},
+    {nombre:"Sale o Sale", numeros:["09","13","16","18","20","37"], ganadores:[{aciertos:"5", ganadores:"5", premio:"$ 8.305.574"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"24/10/2026",
+  numeroSorteo:"3929",
+  pozoAcumuladoTexto:"$ 28.972.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["07","25","32","33","37","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.424.318.991"},{aciertos:"5", ganadores:"4", premio:"$ 5.245.317"},{aciertos:"4", ganadores:"304", premio:"$ 13.803"}]},
+    {nombre:"Match", numeros:["00","02","07","17","29","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.292.219.617"},{aciertos:"5", ganadores:"3", premio:"$ 6.993.756"},{aciertos:"4", ganadores:"423", premio:"$ 9.920"}]},
+    {nombre:"Desquite", numeros:["02","05","12","22","44","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.836.877.795"}]},
+    {nombre:"Sale o Sale", numeros:["04","13","16","17","18","24"], ganadores:[{aciertos:"5", ganadores:"14", premio:"$ 3.860.190"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"21/10/2026",
+  numeroSorteo:"3928",
+  pozoAcumuladoTexto:"$ 28.548.000.000",
+  numeroPlus:"9",
+  juegos:[
+    {nombre:"Tradicional", numeros:["04","06","17","18","32","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.376.453.676"},{aciertos:"5", ganadores:"6", premio:"$ 2.627.351"},{aciertos:"4", ganadores:"470", premio:"$ 6.708"}]},
+    {nombre:"Match", numeros:["16","17","19","21","30","37"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.244.354.302"},{aciertos:"5", ganadores:"5", premio:"$ 3.152.821"},{aciertos:"4", ganadores:"270", premio:"$ 11.677"}]},
+    {nombre:"Desquite", numeros:["00","07","13","17","21","29"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.789.835.717"}]},
+    {nombre:"Sale o Sale", numeros:["14","15","21","32","41","44"], ganadores:[{aciertos:"5", ganadores:"3", premio:"$ 13.534.839"}]}
+  ]
+},
+
+
+
+{
+  fechaTexto:"17/10/2026",
+  numeroSorteo:"3927",
+  pozoAcumuladoTexto:"$ 28.227.000.000",
+  numeroPlus:"5",
+  juegos:[
+    {nombre:"Tradicional", numeros:["03","05","08","23","31","34"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.342.737.460"},{aciertos:"5", ganadores:"10", premio:"$ 2.095.371"},{aciertos:"4", ganadores:"649", premio:"$ 6.457"}]},
+    {nombre:"Match", numeros:["01","08","09","12","19","35"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.210.638.087"},{aciertos:"5", ganadores:"15", premio:"$ 1.396.914"},{aciertos:"4", ganadores:"672", premio:"$ 6.236"}]},
+    {nombre:"Desquite", numeros:["09","10","13","18","19","36"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.756.699.387"}]},
+    {nombre:"Sale o Sale", numeros:["04","07","15","23","32","33"], ganadores:[{aciertos:"5", ganadores:"34", premio:"$ 1.587.402"}]}
+  ]
+},
+
+
+
+{
+  fechaTexto:"14/10/2026",
+  numeroSorteo:"3926",
+  pozoAcumuladoTexto:"$ 27.804.000.000",
+  numeroPlus:"2",
+  juegos:[
+    {nombre:"Tradicional", numeros:["13","19","31","35","41","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.294.822.988"},{aciertos:"5", ganadores:"4", premio:"$ 3.822.301"},{aciertos:"4", ganadores:"166", premio:"$ 18.421"}]},
+    {nombre:"Match", numeros:["00","01","03","14","23","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.162.723.614"},{aciertos:"5", ganadores:"11", premio:"$ 1.389.928"},{aciertos:"4", ganadores:"195", premio:"$ 15.681"}]},
+    {nombre:"Desquite", numeros:["01","06","11","25","34","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.709.608.997"}]},
+    {nombre:"Sale o Sale", numeros:["02","10","12","27","35","41"], ganadores:[{aciertos:"5", ganadores:"7", premio:"$ 5.625.897"}]}
+  ]
+},
+
+
+
+{
+  fechaTexto:"10/10/2026",
+  numeroSorteo:"3925",
+  pozoAcumuladoTexto:"$ 27.493.000.000",
+  numeroPlus:"4",
+  juegos:[
+    {nombre:"Tradicional", numeros:["09","16","20","24","30","37"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.262.263.651"},{aciertos:"5", ganadores:"11", premio:"$ 1.899.520"},{aciertos:"4", ganadores:"379", premio:"$ 11.026"}]},
+    {nombre:"Match", numeros:["03","06","27","43","44","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.130.164.277"},{aciertos:"5", ganadores:"2", premio:"$ 10.447.361"},{aciertos:"4", ganadores:"175", premio:"$ 23.880"}]},
+    {nombre:"Desquite", numeros:["00","03","04","28","29","32"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.677.609.648"}]},
+    {nombre:"Sale o Sale", numeros:["02","03","35","36","41","44"], ganadores:[{aciertos:"5", ganadores:"2", premio:"$ 26.909.870"}]}
+  ]
+},
+
+{
+  fechaTexto:"07/10/2026",
+  numeroSorteo:"3924",
+  pozoAcumuladoTexto:"$ 27.072.000.000",
+  numeroPlus:"3",
+  juegos:[
+    {nombre:"Tradicional", numeros:["02","16","17","24","30","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.214.527.713"},{aciertos:"5", ganadores:"1", premio:"$ 15.423.151"},{aciertos:"4", ganadores:"253", premio:"$ 12.192"}]},
+    {nombre:"Match", numeros:["05","10","22","25","37","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.082.428.339"},{aciertos:"5", ganadores:"2", premio:"$ 7.711.575"},{aciertos:"4", ganadores:"306", premio:"$ 10.080"}]},
+    {nombre:"Desquite", numeros:["00","15","23","27","31","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.630.694.722"}]},
+    {nombre:"Sale o Sale", numeros:["05","17","23","25","31","37"], ganadores:[{aciertos:"5", ganadores:"19", premio:"$ 2.090.858"}]}
+  ]
+},
+
+{
+  fechaTexto:"03/10/2026",
+  numeroSorteo:"3923",
+  pozoAcumuladoTexto:"$ 26.758.000.000",
+  numeroPlus:"5",
+  juegos:[
+    {nombre:"Tradicional", numeros:["14","16","19","28","29","33"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.181.561.065"},{aciertos:"5", ganadores:"12", premio:"$ 1.715.244"},{aciertos:"4", ganadores:"584", premio:"$ 7.049"}]},
+    {nombre:"Match", numeros:["01","10","19","22","35","40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.049.461.691"},{aciertos:"5", ganadores:"14", premio:"$ 1.470.209"},{aciertos:"4", ganadores:"445", premio:"$ 9.251"}]},
+    {nombre:"Desquite", numeros:["01","09","24","26","35","41"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.598.295.067"}]},
+    {nombre:"Sale o Sale", numeros:["05","11","19","22","36","38"], ganadores:[{aciertos:"5", ganadores:"15", premio:"$ 3.534.443"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"30/09/2026",
+  numeroSorteo:"3922",
+  pozoAcumuladoTexto:"$ 26.342.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["00","02","10","19","21","25"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.134.637.815"},{aciertos:"5", ganadores:"7", premio:"$ 2.228.561"},{aciertos:"4", ganadores:"338", premio:"$ 9.231"}]},
+    {nombre:"Match", numeros:["04","13","22","34","35","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.002.538.441"},{aciertos:"5", ganadores:"6", premio:"$ 2.599.988"},{aciertos:"4", ganadores:"230", premio:"$ 13.565"}]},
+    {nombre:"Desquite", numeros:["13","32","33","35","38","40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.552.178.851"}]},
+    {nombre:"Sale o Sale", numeros:["03","07","10","11","14","22"], ganadores:[{aciertos:"5", ganadores:"37", premio:"$ 1.085.990"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"26/09/2026",
+  numeroSorteo:"3921",
+  pozoAcumuladoTexto:"$ 26.025.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["15","16","18","20","34","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.101.160.369"},{aciertos:"5", ganadores:"2", premio:"$ 10.139.936"},{aciertos:"4", ganadores:"145", premio:"$ 27.972"}]},
+    {nombre:"Match", numeros:["00","07","13","17","38","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.969.060.995"},{aciertos:"5", ganadores:"4", premio:"$ 5.069.968"},{aciertos:"4", ganadores:"451", premio:"$ 8.993"}]},
+    {nombre:"Desquite", numeros:["07","12","16","29","37","40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.519.277.184"}]},
+    {nombre:"Sale o Sale", numeros:["07","17","19","22","30","42"], ganadores:[{aciertos:"5", ganadores:"11", premio:"$ 4.748.731"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"23/09/2026",
+  numeroSorteo:"3920",
+  pozoAcumuladoTexto:"$ 25.615.000.000",
+  numeroPlus:"1",
+  juegos:[
+    {nombre:"Tradicional", numeros:["00","02","13","20","29","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.054.944.913"},{aciertos:"5", ganadores:"1", premio:"$ 15.438.773"},{aciertos:"4", ganadores:"169", premio:"$ 18.271"}]},
+    {nombre:"Match", numeros:["04","11","23","26","28","36"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.922.845.539"},{aciertos:"5", ganadores:"8", premio:"$ 1.929.847"},{aciertos:"4", ganadores:"468", premio:"$ 6.598"}]},
+    {nombre:"Desquite", numeros:["01","12","17","34","39","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.473.856.589"}]},
+    {nombre:"Sale o Sale", numeros:["01","04","12","37","39","40"], ganadores:[{aciertos:"4", ganadores:"171", premio:"$ 232.553"}]}
+  ]
+},
+
+{
+  fechaTexto:"19/09/2026",
+  numeroSorteo:"3919",
+  pozoAcumuladoTexto:"$ 25.301.000.000",
+  numeroPlus:"9",
+  juegos:[
+    {nombre:"Tradicional", numeros:["06","12","17","20","24","29"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 4.021.819.701"},{aciertos:"5", ganadores:"18", premio:"$ 1.116.463"},{aciertos:"4", ganadores:"783", premio:"$ 5.133"}]},
+    {nombre:"Match", numeros:["04","08","16","21","24","30"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.889.720.327"},{aciertos:"5", ganadores:"17", premio:"$ 1.182.137"},{aciertos:"4", ganadores:"835", premio:"$ 4.813"}]},
+    {nombre:"Desquite", numeros:["02","08","26","31","41","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.441.301.098"}]},
+    {nombre:"Sale o Sale", numeros:["02","09","12","17","28","36"], ganadores:[{aciertos:"5", ganadores:"19", premio:"$ 2.724.382"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"16/09/2026",
+  numeroSorteo:"3918",
+  pozoAcumuladoTexto:"$ 24.896.000.000",
+  numeroPlus:"1",
+  juegos:[
+    {nombre:"Tradicional", numeros:["16","17","26","35","42","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.976.077.226"},{aciertos:"5", ganadores:"4", premio:"$ 3.880.201"},{aciertos:"4", ganadores:"127", premio:"$ 24.442"}]},
+    {nombre:"Match", numeros:["00","14","15","37","39","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.843.977.852"},{aciertos:"5", ganadores:"1", premio:"$ 15.520.804"},{aciertos:"4", ganadores:"107", premio:"$ 29.011"}]},
+    {nombre:"Desquite", numeros:["04","06","21","32","37","38"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.396.345.349"}]},
+    {nombre:"Sale o Sale", numeros:["17","18","20","21","26","28"], ganadores:[{aciertos:"5", ganadores:"8", premio:"$ 4.997.229"}]}
+  ]
+},
+
+{
+  fechaTexto:"12/09/2026",
+  numeroSorteo:"3917",
+  pozoAcumuladoTexto:"$ 24.580.000.000",
+  numeroPlus:"7",
+  juegos:[
+    {nombre:"Tradicional", numeros:["01","15","21","23","41","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.942.754.329"},{aciertos:"5", ganadores:"4", premio:"$ 5.028.804"},{aciertos:"4", ganadores:"238", premio:"$ 16.904"}]},
+    {nombre:"Match", numeros:["02","06","12","16","21","32"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.810.654.955"},{aciertos:"5", ganadores:"43", premio:"$ 831.981"},{aciertos:"4", ganadores:"1215", premio:"$ 4.000"}]},
+    {nombre:"Desquite", numeros:["00","01","05","16","22","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.363.595.573"}]},
+    {nombre:"Sale o Sale", numeros:["00","03","07","12","17","19"], ganadores:[{aciertos:"5", ganadores:"15", premio:"$ 3.454.128"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"09/09/2026",
+  numeroSorteo:"3916",
+  pozoAcumuladoTexto:"$ 24.174.000.000",
+  numeroPlus:"0",
+  juegos:[
+    {nombre:"Tradicional", numeros:["05","07","11","18","26","40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.896.999.591"},{aciertos:"5", ganadores:"14", premio:"$ 1.118.570"},{aciertos:"4", ganadores:"615", premio:"$ 5.093"}]},
+    {nombre:"Match", numeros:["12","28","29","35","36","38"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.764.900.217"},{aciertos:"5", ganadores:"Vacante", premio:"$ 15.659.978"},{aciertos:"4", ganadores:"163", premio:"$ 19.215"}]},
+    {nombre:"Desquite", numeros:["05","09","12","25","31","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.318.627.771"}]},
+    {nombre:"Sale o Sale", numeros:["13","17","18","31","38","44"], ganadores:[{aciertos:"5", ganadores:"3", premio:"$ 13.445.436"}]}
+  ]
+},
+
+
+
+{
+  fechaTexto:"05/09/2026",
+  numeroSorteo:"3915",
+  pozoAcumuladoTexto:"$ 23.858.000.000",
+  numeroPlus:"1",
+  juegos:[
+    {nombre:"Tradicional", numeros:["08","20","23","28","39","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.867.231.610"},{aciertos:"5", ganadores:"3", premio:"$ 6.815.358"},{aciertos:"4", ganadores:"230", premio:"$ 17.779"}]},
+    {nombre:"Match", numeros:["01","24","25","26","37","38"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.735.132.236"},{aciertos:"5", ganadores:"4", premio:"$ 5.111.519"},{aciertos:"4", ganadores:"141", premio:"$ 29.002"}]},
+    {nombre:"Desquite", numeros:["00","07","30","37","38","41"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.290.577.435"}]},
+    {nombre:"Sale o Sale", numeros:["00","08","15","30","37","42"], ganadores:[{aciertos:"5", ganadores:"2", premio:"$ 26.332.065"}]}
+  ]
+},
+
+
+
+{
+  fechaTexto:"02/09/2026",
+  numeroSorteo:"3914",
+  pozoAcumuladoTexto:"$ 23.107.000.000",
+  numeroPlus:"2",
+  juegos:[
+    {nombre:"Tradicional", numeros:["01","12","17","21","26","33"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.785.274.497"},{aciertos:"5", ganadores:"14", premio:"$ 1.094.924"},{aciertos:"4", ganadores:"593", premio:"$ 5.170"}]},
+    {nombre:"Match", numeros:["04","06","15","18","22","26"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.653.175.124"},{aciertos:"5", ganadores:"17", premio:"$ 901.702"},{aciertos:"4", ganadores:"609", premio:"$ 5.034"}]},
+    {nombre:"Desquite", numeros:["02","06","12","20","32","38"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.198.877.170"}]},
+    {nombre:"Sale o Sale", numeros:["00","10","16","20","30","34"], ganadores:[{aciertos:"5", ganadores:"2", premio:"$ 19.741.820"}]}
+  ]
+},
+
+{
+  fechaTexto:"29/08/2026",
+  numeroSorteo:"3913",
+  pozoAcumuladoTexto:"$ 22.539.000.000",
+  numeroPlus:"8",
+  juegos:[
+    {nombre:"Tradicional", numeros:["01","23","25","37","38","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.727.627.579"},{aciertos:"5", ganadores:"1", premio:"$ 20.258.073"},{aciertos:"4", ganadores:"133", premio:"$ 30.463"}]},
+    {nombre:"Match", numeros:["04","09","14","31","37","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.595.528.206"},{aciertos:"5", ganadores:"7", premio:"$ 2.894.010"},{aciertos:"4", ganadores:"256", premio:"$ 15.827"}]},
+    {nombre:"Desquite", numeros:["00","05","08","14","18","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.134.377.122"}]},
+    {nombre:"Sale o Sale", numeros:["01","09","13","17","27","31"], ganadores:[{aciertos:"5", ganadores:"25", premio:"$ 2.087.195"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"26/08/2026",
+  numeroSorteo:"3912",
+  pozoAcumuladoTexto:"$ 21.794.000.000",
+  numeroPlus:"4",
+  juegos:[
+    {nombre:"Tradicional", numeros:["07","18","20","28","34","35"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.646.425.988"},{aciertos:"5", ganadores:"2", premio:"$ 7.596.221"},{aciertos:"4", ganadores:"265", premio:"$ 11.466"}]},
+    {nombre:"Match", numeros:["02","13","17","28","39","40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.514.326.614"},{aciertos:"5", ganadores:"4", premio:"$ 3.798.110"},{aciertos:"4", ganadores:"364", premio:"$ 8.347"}]},
+    {nombre:"Desquite", numeros:["05","08","10","21","26","32"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.043.522.194"}]},
+    {nombre:"Sale o Sale", numeros:["01","12","14","24","26","35"], ganadores:[{aciertos:"5", ganadores:"10", premio:"$ 3.913.205"}]}
+  ]
+},
+
+
+
+{
+  fechaTexto:"22/08/2026",
+  numeroSorteo:"3911",
+  pozoAcumuladoTexto:"$ 21.232.000.000",
+  numeroPlus:"8",
+  juegos:[
+    {nombre:"Tradicional", numeros:["04","11","16","34","37","40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.589.224.655"},{aciertos:"5", ganadores:"5", premio:"$ 3.984.267"},{aciertos:"4", ganadores:"256", premio:"$ 15.564"}]},
+    {nombre:"Match", numeros:["04","19","22","23","28","31"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.457.125.281"},{aciertos:"5", ganadores:"17", premio:"$ 1.171.843"},{aciertos:"4", ganadores:"606", premio:"$ 6.575"}]},
+    {nombre:"Desquite", numeros:["12","15","16","24","34","37"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.979.520.702"}]},
+    {nombre:"Sale o Sale", numeros:["07","08","12","15","25","32"], ganadores:[{aciertos:"6", ganadores:"1", premio:"$ 51.312.528"}]}
+  ]
+},
+
+{
+  fechaTexto:"19/08/2026",
+  numeroSorteo:"3910",
+  pozoAcumuladoTexto:"$ 20.499.000.000",
+  numeroPlus:"4",
+  juegos:[
+    {nombre:"Tradicional", numeros:["10","11","18","21","24","33"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.509.151.453"},{aciertos:"5", ganadores:"12", premio:"$ 1.202.419"},{aciertos:"4", ganadores:"544", premio:"$ 5.305"}]},
+    {nombre:"Match", numeros:["01","19","24","31","39","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.377.052.079"},{aciertos:"5", ganadores:"1", premio:"$ 14.429.032"},{aciertos:"4", ganadores:"150", premio:"$ 19.239"}]},
+    {nombre:"Desquite", numeros:["07","18","19","30","36","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.889.928.309"}]},
+    {nombre:"Sale o Sale", numeros:["21","23","24","27","30","33"], ganadores:[{aciertos:"5", ganadores:"6", premio:"$ 6.194.282"}]}
+  ]
+},
+
+
+{
+  fechaTexto:"15/08/2026",
+  numeroSorteo:"3909",
+  pozoAcumuladoTexto:"$ 19.965.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["04","24","29","31","36","40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.455.255.111"},{aciertos:"5", ganadores:"3", premio:"$ 6.638.049"},{aciertos:"4", ganadores:"252", premio:"$ 15.805"}]},
+    {nombre:"Match", numeros:["00","03","09","17","23","27"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.323.155.737"},{aciertos:"5", ganadores:"23", premio:"$ 865.832"},{aciertos:"4", ganadores:"797", premio:"$ 4.997"}]},
+    {nombre:"Desquite", numeros:["01","04","06","20","33","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.829.624.709"}]},
+    {nombre:"Sale o Sale", numeros:["02","15","21","41","42","43"], ganadores:[{aciertos:"5", ganadores:"4", premio:"$ 12.823.504"}]}
+  ]
+},
+
+{
+  fechaTexto:"12/08/2026",
+  numeroSorteo:"3908",
+  pozoAcumuladoTexto:"$ 19.233.000.000",
+  numeroPlus:"3",
+  juegos:[
+    {nombre:"Tradicional", numeros:["02","04","07","14","30","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.375.366.748"},{aciertos:"5", ganadores:"6", premio:"$ 2.463.952"},{aciertos:"4", ganadores:"320", premio:"$ 9.240"}]},
+    {nombre:"Match", numeros:["01","09","11","22","23","30"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.243.267.374"},{aciertos:"5", ganadores:"16", premio:"$ 923.982"},{aciertos:"4", ganadores:"543", premio:"$ 5.445"}]},
+    {nombre:"Desquite", numeros:["00","02","07","10","20","27"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.740.239.128"}]},
+    {nombre:"Sale o Sale", numeros:["19","21","27","35","37","42"], ganadores:[{aciertos:"5", ganadores:"1", premio:"$ 38.079.252"}]}
+  ]
+},
+
+{
+  fechaTexto:"08/08/2026",
+  numeroSorteo:"3907",
+  pozoAcumuladoTexto:"$ 18.685.000.000",
+  numeroPlus:"7",
+  juegos:[
+    {nombre:"Tradicional", numeros:["01","14","15","17","39","41"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.321.244.228"},{aciertos:"5", ganadores:"5", premio:"$ 4.587.795"},{aciertos:"4", ganadores:"393", premio:"$ 11.674"}]},
+    {nombre:"Match", numeros:["05","11","17","20","36","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.189.144.854"},{aciertos:"5", ganadores:"11", premio:"$ 2.085.361"},{aciertos:"4", ganadores:"684", premio:"$ 6.707"}]},
+    {nombre:"Desquite", numeros:["21","22","27","29","30","35"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.679.682.462"}]},
+    {nombre:"Sale o Sale", numeros:["09","16","26","27","30","36"], ganadores:[{aciertos:"5", ganadores:"12", premio:"$ 4.923.770"}]}
+  ]
+},
+
+{
+  fechaTexto:"05/08/2026",
+  numeroSorteo:"3906",
+  pozoAcumuladoTexto:"$ 17.842.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["07","16","18","28","31","37"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.228.612.068"},{aciertos:"5", ganadores:"4", premio:"$ 3.905.802"},{aciertos:"4", ganadores:"297", premio:"$ 10.521"}]},
+    {nombre:"Match", numeros:["01","16","20","21","32","37"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.096.512.694"},{aciertos:"5", ganadores:"3", premio:"$ 5.207.737"},{aciertos:"4", ganadores:"232", premio:"$ 13.468"}]},
+    {nombre:"Desquite", numeros:["04","21","25","26","40","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.576.038.088"}]},
+    {nombre:"Sale o Sale", numeros:["02","05","16","17","18","38"], ganadores:[{aciertos:"5", ganadores:"7", premio:"$ 5.748.800"}]}
+  ]
+},
+
+{
+  fechaTexto:"01/08/2026",
+  numeroSorteo:"3905",
+  pozoAcumuladoTexto:"$ 17.263.000.000",
+  numeroPlus:"0",
+  juegos:[
+    {nombre:"Tradicional", numeros:["09","12","27","32","37","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.169.632.951"},{aciertos:"5", ganadores:"6", premio:"$ 3.354.407"},{aciertos:"4", ganadores:"374", premio:"$ 10.763"}]},
+    {nombre:"Match", numeros:["05","08","11","21","29","38"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.037.533.577"},{aciertos:"5", ganadores:"15", premio:"$ 1.341.763"},{aciertos:"4", ganadores:"808", premio:"$ 4.982"}]},
+    {nombre:"Desquite", numeros:["01","08","21","26","40","41"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.510.047.467"}]},
+    {nombre:"Sale o Sale", numeros:["04","10","12","25","30","39"], ganadores:[{aciertos:"5", ganadores:"10", premio:"$ 5.184.084"}]}
+  ]
+},
+
+{
+  fechaTexto:"29/07/2026",
+  numeroSorteo:"3904",
+  pozoAcumuladoTexto:"$ 16.523.000.000",
+  numeroPlus:"1",
+  juegos:[
+    {nombre:"Tradicional", numeros:["03","18","21","38","40","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.089.074.215"},{aciertos:"5", ganadores:"7", premio:"$ 2.194.236"},{aciertos:"4", ganadores:"202", premio:"$ 15.208"}]},
+    {nombre:"Match", numeros:["03","09","29","31","40","41"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 956.974.842"},{aciertos:"5", ganadores:"1", premio:"$ 15.359.652"},{aciertos:"4", ganadores:"241", premio:"$ 12.747"}]},
+    {nombre:"Desquite", numeros:["00","02","09","22","26","34"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.419.911.819"}]},
+    {nombre:"Sale o Sale", numeros:["02","08","15","18","23","37"], ganadores:[{aciertos:"5", ganadores:"18", premio:"$ 2.197.930"}]}
+  ]
+},
+
+{
+  fechaTexto:"25/07/2026",
+  numeroSorteo:"3903",
+  pozoAcumuladoTexto:"$ 15.955.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["00","13","18","31","33","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 3.030.889.795"},{aciertos:"5", ganadores:"4", premio:"$ 4.831.195"},{aciertos:"4", ganadores:"269", premio:"$ 14.368"}]},
+    {nombre:"Match", numeros:["05","10","11","13","28","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 898.790.421"},{aciertos:"5", ganadores:"8", premio:"$ 2.415.598"},{aciertos:"4", ganadores:"476", premio:"$ 8.120"}]},
+    {nombre:"Desquite", numeros:["03","07","19","22","25","41"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.354.810.370"}]},
+    {nombre:"Sale o Sale", numeros:["07","08","18","21","22","35"], ganadores:[{aciertos:"5", ganadores:"16", premio:"$ 3.110.997"}]}
+  ]
+},
+
+{
+  fechaTexto:"22/07/2026",
+  numeroSorteo:"3902",
+  pozoAcumuladoTexto:"$ 15.244.000.000",
+  numeroPlus:"7",
+  juegos:[
+    {nombre:"Tradicional", numeros:["06","09","19","22","26","37"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.953.483.489"},{aciertos:"5", ganadores:"11", premio:"$ 1.328.897"},{aciertos:"4", ganadores:"415", premio:"$ 7.045"}]},
+    {nombre:"Match", numeros:["05","07","14","27","29","35"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 821.384.115"},{aciertos:"5", ganadores:"20", premio:"$ 730.893"},{aciertos:"4", ganadores:"587", premio:"$ 4.981"}]},
+    {nombre:"Desquite", numeros:["00","17","20","22","33","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.268.201.915"}]},
+    {nombre:"Sale o Sale", numeros:["08","09","10","16","24","39"], ganadores:[{aciertos:"5", ganadores:"6", premio:"$ 6.275.346"}]}
+  ]
+},
+
+{
+  fechaTexto:"18/07/2026",
+  numeroSorteo:"3901",
+  pozoAcumuladoTexto:"$ 14.703.000.000",
+  numeroPlus:"7",
+  juegos:[
+    {nombre:"Tradicional", numeros:["05","21","23","37","38","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.898.816.310"},{aciertos:"5", ganadores:"2", premio:"$ 10.011.811"},{aciertos:"4", ganadores:"194", premio:"$ 20.643"}]},
+    {nombre:"Match", numeros:["04","29","33","35","36","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 766.716.937"},{aciertos:"5", ganadores:"1", premio:"$ 20.023.621"},{aciertos:"4", ganadores:"168", premio:"$ 23.838"}]},
+    {nombre:"Desquite", numeros:["11","12","18","26","31","34"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.207.035.842"}]},
+    {nombre:"Sale o Sale", numeros:["11","16","27","30","35","37"], ganadores:[{aciertos:"5", ganadores:"2", premio:"$ 25.787.997"}]}
+  ]
+},
+
+{
+  fechaTexto:"15/07/2026",
+  numeroSorteo:"3900",
+  pozoAcumuladoTexto:"$ 13.967.000.000",
+  numeroPlus:"8",
+  juegos:[
+    {nombre:"Tradicional", numeros:["02","03","09","21","35","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.818.279.248"},{aciertos:"5", ganadores:"6", premio:"$ 2.396.909"},{aciertos:"4", ganadores:"246", premio:"$ 11.692"}]},
+    {nombre:"Match", numeros:["11","15","16","21","34","37"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 686.179.874"},{aciertos:"5", ganadores:"1", premio:"$ 14.381.453"},{aciertos:"4", ganadores:"208", premio:"$ 13.828"}]},
+    {nombre:"Desquite", numeros:["07","19","27","29","30","35"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.116.924.443"}]},
+    {nombre:"Sale o Sale", numeros:["07","20","25","40","41","42"], ganadores:[{aciertos:"5", ganadores:"1", premio:"$ 37.043.136"}]}
+  ]
+},
+
+{
+  fechaTexto:"11/07/2026",
+  numeroSorteo:"3899",
+  pozoAcumuladoTexto:"$ 13.434.000.000",
+  numeroPlus:"5",
+  juegos:[
+    {nombre:"Tradicional", numeros:["13","15","26","27","31","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.764.245.222"},{aciertos:"5", ganadores:"3", premio:"$ 6.373.541"},{aciertos:"4", ganadores:"287", premio:"$ 13.324"}]},
+    {nombre:"Match", numeros:["05","06","20","25","40","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 632.145.849"},{aciertos:"5", ganadores:"4", premio:"$ 4.780.156"},{aciertos:"4", ganadores:"242", premio:"$ 15.802"}]},
+    {nombre:"Desquite", numeros:["07","08","12","16","31","36"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 1.056.466.792"}]},
+    {nombre:"Sale o Sale", numeros:["12","22","23","30","32","41"], ganadores:[{aciertos:"5", ganadores:"5", premio:"$ 9.850.018"}]}
+  ]
+},
+{
+  fechaTexto:"08/07/2026",
+  numeroSorteo:"3898",
+  pozoAcumuladoTexto:"$ 12.731.000.000",
+  numeroPlus:"9",
+  juegos:[
+    {nombre:"Tradicional", numeros:["05","09","22","27","38","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.699.906.641"},{aciertos:"5", ganadores:"4", premio:"$ 3.863.896"},{aciertos:"4", ganadores:"281", premio:"$ 11.000"}]},
+    {nombre:"Match", numeros:["06","09","11","22","27","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 555.987.238"},{aciertos:"5", ganadores:"11", premio:"$ 1.405.053"},{aciertos:"4", ganadores:"544", premio:"$ 5.682"}]},
+    {nombre:"Desquite", numeros:["04","05","10","23","27","38"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 971.254.360"}]},
+    {nombre:"Sale o Sale", numeros:["07","27","30","32","34","37"], ganadores:[{aciertos:"4", ganadores:"242", premio:"$ 164.503"}]}
+  ]
+},
+{
+  fechaTexto:"04/07/2026",
+  numeroSorteo:"3897",
+  pozoAcumuladoTexto:"$ 12.159.000.000",
+  numeroPlus:"5",
+  juegos:[
+    {nombre:"Tradicional", numeros:["00","04","25","34","38","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.629.641.058"},{aciertos:"5", ganadores:"3", premio:"$ 6.560.492"},{aciertos:"4", ganadores:"130", premio:"$ 30.279"}]},
+    {nombre:"Match", numeros:["02","12","19","36","39","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 497.541.685"},{aciertos:"5", ganadores:"6", premio:"$ 3.280.246"},{aciertos:"4", ganadores:"242", premio:"$ 16.266"}]},
+    {nombre:"Desquite", numeros:["16","19","20","24","33","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 905.860.734"}]},
+    {nombre:"Sale o Sale", numeros:["08","13","22","23","26","31"], ganadores:[{aciertos:"5", ganadores:"22", premio:"$ 2.304.305"}]}
+  ]
+},
+{
+  fechaTexto:"01/07/2026",
+  numeroSorteo:"3896",
+  pozoAcumuladoTexto:"$ 11.436.000.000",
+  numeroPlus:"7",
+  juegos:[
+    {nombre:"Tradicional", numeros:["00","11","17","23","24","33"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.551.064.303"},{aciertos:"5", ganadores:"8", premio:"$ 1.935.474"},{aciertos:"4", ganadores:"540", premio:"$ 5.734"}]},
+    {nombre:"Match", numeros:["15","21","31","32","41","44"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 418.964.929"},{aciertos:"5", ganadores:"2", premio:"$ 7.741.899"},{aciertos:"4", ganadores:"196", premio:"$ 15.799"}]},
+    {nombre:"Desquite", numeros:["19","23","26","33","42","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 817.942.686"}]},
+    {nombre:"Sale o Sale", numeros:["05","09","19","21","35","42"], ganadores:[{aciertos:"6", ganadores:"1", premio:"$ 39.882.510"}]}
+  ]
+},
+{
+  fechaTexto:"27/06/2026",
+  numeroSorteo:"3895",
+  pozoAcumuladoTexto:"$ 10.862.000.000",
+  numeroPlus:"6",
+  juegos:[
+    {nombre:"Tradicional", numeros:["01","09","15","16","17","24"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.492.837.823"},{aciertos:"5", ganadores:"16", premio:"$ 1.279.324"},{aciertos:"4", ganadores:"636", premio:"$ 6.437"}]},
+    {nombre:"Match", numeros:["09","12","24","31","44","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 360.738.449"},{aciertos:"5", ganadores:"2", premio:"$ 10.234.590"},{aciertos:"4", ganadores:"201", premio:"$ 20.367"}]},
+    {nombre:"Desquite", numeros:["03","05","06","12","27","42"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 752.794.178"}]},
+    {nombre:"Sale o Sale", numeros:["01","04","05","12","14","44"], ganadores:[{aciertos:"5", ganadores:"11", premio:"$ 4.793.059"}]}
+  ]
+},
+{
+  fechaTexto:"24/06/2026",
+  numeroSorteo:"3894",
+  pozoAcumuladoTexto:"$ 10.110.000.000",
+  numeroPlus:"9",
+  juegos:[
+    {nombre:"Tradicional", numeros:["16","17","18","27","39","40"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.411.101.895"},{aciertos:"5", ganadores:"2", premio:"$ 8.035.216"},{aciertos:"4", ganadores:"159", premio:"$ 20.214"}]},
+    {nombre:"Match", numeros:["05","08","14","20","30","36"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 279.002.521"},{aciertos:"5", ganadores:"19", premio:"$ 845.812"},{aciertos:"4", ganadores:"573", premio:"$ 5.609"}]},
+    {nombre:"Desquite", numeros:["01","05","12","19","23","27"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 661.341.390"}]},
+    {nombre:"Sale o Sale", numeros:["17","19","28","30","32","35"], ganadores:[{aciertos:"5", ganadores:"6", premio:"$ 6.898.923"}]}
+  ]
+},
+{
+  fechaTexto:"19/06/2026",
+  numeroSorteo:"3893",
+  pozoAcumuladoTexto:"$ 9.515.000.000",
+  numeroPlus:"8",
+  juegos:[
+    {nombre:"Tradicional", numeros:["05","15","16","17","34","39"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.347.149.655"},{aciertos:"5", ganadores:"4", premio:"$ 3.280.558"},{aciertos:"4", ganadores:"165", premio:"$ 15.906"}]},
+    {nombre:"Match", numeros:["05","16","23","25","26","36"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 215.050.281"},{aciertos:"5", ganadores:"3", premio:"$ 4.374.077"},{aciertos:"4", ganadores:"296", premio:"$ 8.866"}]},
+    {nombre:"Desquite", numeros:["02","03","09","12","44","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 589.786.437"}]},
+    {nombre:"Sale o Sale", numeros:["06","24","27","33","35","38"], ganadores:[{aciertos:"5", ganadores:"7", premio:"$ 4.828.527"}]}
+  ]
+},
+{
+  fechaTexto:"17/06/2026",
+  numeroSorteo:"3892",
+  pozoAcumuladoTexto:"$ 9.033.000.000",
+  numeroPlus:"5",
+  juegos:[
+    {nombre:"Tradicional", numeros:["01","20","22","30","31","36"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.296.738.920"},{aciertos:"5", ganadores:"3", premio:"$ 4.963.286"},{aciertos:"4", ganadores:"206", premio:"$ 14.456"}]},
+    {nombre:"Match", numeros:["12","34","37","38","41","43"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 164.639.546"},{aciertos:"5", ganadores:"1", premio:"$ 14.889.857"},{aciertos:"4", ganadores:"85", premio:"$ 35.035"}]},
+    {nombre:"Desquite", numeros:["11","21","22","24","31","32"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 533.382.818"}]},
+    {nombre:"Sale o Sale", numeros:["01","06","10","31","35","42"], ganadores:[{aciertos:"5", ganadores:"5", premio:"$ 7.670.533"}]}
+  ]
+},
+{
+  fechaTexto:"13/06/2026",
+  numeroSorteo:"3891",
+  pozoAcumuladoTexto:"$ 8.482.000.000",
+  numeroPlus:"9",
+  juegos:[
+    {nombre:"Tradicional", numeros:["01","16","25","38","42","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.241.118.075"},{aciertos:"5", ganadores:"3", premio:"$ 6.847.592"},{aciertos:"4", ganadores:"164", premio:"$ 25.052"}]},
+    {nombre:"Match", numeros:["08","10","12","24","26","27"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 109.018.701"},{aciertos:"5", ganadores:"17", premio:"$ 1.208.399"},{aciertos:"4", ganadores:"710", premio:"$ 5.787"}]},
+    {nombre:"Desquite", numeros:["14","15","18","28","29","32"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 471.149.704"}]},
+    {nombre:"Sale o Sale", numeros:["02","05","06","18","19","33"], ganadores:[{aciertos:"5", ganadores:"6", premio:"$ 8.818.869"}]}
+  ]
+},
+{
+  fechaTexto:"10/06/2026",
+  numeroSorteo:"3890",
+  pozoAcumuladoTexto:"$ 7.675.000.000",
+  numeroPlus:"1",
+  juegos:[
+    {nombre:"Tradicional", numeros:["10","17","20","35","43","45"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 2.159.041.117"},{aciertos:"5", ganadores:"3", premio:"$ 5.339.803"},{aciertos:"4", ganadores:"133", premio:"$ 24.089"}]},
+    {nombre:"Match", numeros:["06","19","21","22","43","44"], ganadores:[{aciertos:"6", ganadores:"1", premio:"$ 350.075.590"},{aciertos:"5", ganadores:"3", premio:"$ 5.339.803"},{aciertos:"4", ganadores:"144", premio:"$ 22.249"}]},
+    {nombre:"Desquite", numeros:["02","06","20","29","35","36"], ganadores:[{aciertos:"6", ganadores:"Vacante", premio:"$ 379.315.346"}]},
+    {nombre:"Sale o Sale", numeros:["19","25","28","34","35","41"], ganadores:[{aciertos:"5", ganadores:"1", premio:"$ 41.262.111"}]}
+  ]
+}
+];
+
+  let ULTIMO_SORTEO = HISTORIAL_COMPLETO[0];
+
+  function fmt2(v){ return String(v).padStart(2,"0"); }
+  // El Plus es un dígito (0–9); aceptar también el formato antiguo 00–09.
+  function fmtPlus(v){
+    if(v === null || v === undefined) return "";
+    const texto = String(v).trim();
+    return /^(?:0)?[0-9]$/.test(texto) ? String(Number(texto)) : "";
   }
-
-  function nombreConFecha(j){
-    const nombre = (j && j.nombre) ? j.nombre : "Jugada";
-    const fecha = (j && j.fecha) ? String(j.fecha) : "";
-    return nombre + (fecha ? " (" + fecha + ")" : "");
+  function fechaConDia(fecha){
+    const texto = String(fecha || "");
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(texto);
+    if(!m) return texto;
+    const f = new Date(Date.UTC(Number(m[3]), Number(m[2])-1, Number(m[1])));
+    if(f.getUTCDate() !== Number(m[1]) || f.getUTCMonth() !== Number(m[2])-1 || f.getUTCFullYear() !== Number(m[3])) return texto;
+    return ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"][f.getUTCDay()] + " " + texto;
   }
-
-  let jugadas = [];
-  let pickerSelected = [];
-  let pickerMode = null;
-  let pickerAfter = null;
-  let pickerSuspendidoPorCambioTab = false;
-  let nuevaPendiente = null;
-  let editIndex = -1;
-  let editNumeros = [];
-  let detalleIndex = -1;
-  let ultimosNums = [];
-  let ruletaNums = [];
-  let compartirSeleccionadas = new Set();
-  let confirmarCallback = null;
-
-  function safeLSGet(key){ try{return localStorage.getItem(key)}catch(e){return null} }
-  function safeLSSet(key,val){ try{localStorage.setItem(key,val)}catch(e){} }
-
-  function showToast(msg){
-    const t = $("toast");
-    if(!t) return;
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(()=>t.classList.remove("show"), 2200);
-  }
-
-  function openModal(el){ if(el) el.style.display = "flex"; }
-  function closeModal(el){ if(el) el.style.display = "none"; }
-  function cerrarPicker(){
-    pickerSuspendidoPorCambioTab = false;
-    closeModal($("picker-overlay"));
-  }
+  function sortNums(arr){ return (arr || []).map(fmt2).sort((a,b)=>Number(a)-Number(b)); }
+  function themeButtons(){ return document.querySelectorAll(".btn-theme"); }
 
   function aplicarTema(tema){
-    const dark = tema === "dark";
-    document.body.classList.toggle("dark", dark);
-    document.querySelectorAll(".btn-theme").forEach(b => b.textContent = dark ? "☀️" : "🌙");
-    safeLSSet(STORAGE_TEMA, dark ? "dark" : "light");
+    if(tema === "dark"){
+      document.body.classList.add("dark");
+      themeButtons().forEach(b => b.textContent = "☀️");
+    }else{
+      document.body.classList.remove("dark");
+      themeButtons().forEach(b => b.textContent = "🌙");
+    }
   }
-  function cargarTema(){ const t = safeLSGet(STORAGE_TEMA); aplicarTema(t === "dark" ? "dark" : "light"); }
-  function toggleTema(){ aplicarTema(document.body.classList.contains("dark") ? "light" : "dark"); }
-
-  function pantallaDentro(prefix, id){
-    document.querySelectorAll(`#${prefix} .screen`).forEach(s => s.classList.remove("active"));
-    const el = $(id);
-    if(el) el.classList.add("active");
-    const tab = prefix === "tab-jugadas" ? $("tab-jugadas") : $("tab-ultimo");
-    if(tab) tab.scrollTo(0,0);
+  function cargarTema(){
+    try{ aplicarTema(localStorage.getItem(STORAGE_THEME) || "light"); }catch(e){ aplicarTema("light"); }
+  }
+  function toggleTema(){
+    const t = document.body.classList.contains("dark") ? "light" : "dark";
+    aplicarTema(t);
+    try{ localStorage.setItem(STORAGE_THEME, t); }catch(e){}
   }
 
-  function setTab(tab){
-    const modalPicker = $("picker-overlay");
+  function mostrarToast(txt){
+    const t = document.getElementById("toast");
+    t.textContent = txt;
+    t.classList.add("show");
+    clearTimeout(mostrarToast._timer);
+    mostrarToast._timer = setTimeout(()=>t.classList.remove("show"), 2200);
+  }
+  window.mostrarToast = mostrarToast;
+
+  let pickerSuspendidoPorCambioTab = false;
+
+  function openTab(tab){
+    const modalPicker = document.getElementById("modal-picker");
     const tabActual = document.querySelector(".tab.active");
     const actualEsJugadas = !!(tabActual && tabActual.id === "tab-jugadas");
     const pickerAbierto = !!(modalPicker && modalPicker.style.display === "flex");
 
-    // Si el selector está abierto en Jugadas y el usuario cambia de sección,
-    // se oculta solo visualmente para no tapar Inicio/WhatsApp/Ruleta.
-    // Al volver a Jugadas, se muestra otra vez con los mismos números seleccionados.
     if(actualEsJugadas && pickerAbierto && tab !== "jugadas"){
       pickerSuspendidoPorCambioTab = true;
       modalPicker.style.display = "none";
     }
 
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    const target = $("tab-"+tab);
-    if(target) target.classList.add("active");
+    document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
+    document.getElementById("tab-" + tab).classList.add("active");
     document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
 
-    if(tab === "jugadas"){
-      renderJugadas();
-      actualizarSelectJugadasUltimos();
-      if(pickerSuspendidoPorCambioTab && modalPicker){
-        modalPicker.style.display = "flex";
-        pickerSuspendidoPorCambioTab = false;
-        updatePicker();
-      }
+    if(tab === "jugadas" && pickerSuspendidoPorCambioTab && modalPicker){
+      modalPicker.style.display = "flex";
+      pickerSuspendidoPorCambioTab = false;
+      renderPicker();
     }
+    aplicarActualizacionPendienteLoto();
   }
 
-  function crearBall(n, cls){
-    const b = document.createElement("span");
-    b.className = "ball" + (cls ? " " + cls : "");
-    b.textContent = pad(parseInt(n,10));
-    return b;
+  function buildBallsHTML(nums, hitsSet, plus){
+    return (nums || []).map(n => {
+      const v = fmt2(n);
+      const cls = (hitsSet && hitsSet.has(v)) ? "ball hit" : "ball";
+      return '<div class="' + cls + '">' + v + '</div>';
+    }).join("") + (fmtPlus(plus) !== "" ? '<div class="ball plus">' + fmtPlus(plus) + '</div>' : "");
   }
 
-  function renderBalls(cont, nums, hits){
-    const el = typeof cont === "string" ? $(cont) : cont;
-    if(!el) return;
-    el.innerHTML = "";
-    const hitSet = new Set(hits || []);
-    (nums || []).forEach(n => el.appendChild(crearBall(n, hitSet.has(n) ? "hit" : "")));
+  function nombreJuegoNormalizado(nombre){
+    return String(nombre || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
   }
 
-  function crearSeccionNumeros(titulo, nums, hits){
-    const sec = document.createElement("div");
-    sec.className = "section";
-    const h = document.createElement("div");
-    h.className = "section-header";
-    h.textContent = titulo;
-    const body = document.createElement("div");
-    body.className = "section-body";
-    const hitSet = new Set(hits || []);
-    nums.forEach(n => body.appendChild(crearBall(n, hitSet.has(n) ? "hit" : "")));
-    sec.appendChild(h); sec.appendChild(body);
-    return sec;
-  }
+  function estadoPremioLinea(juego, hits){
+    const n = nombreJuegoNormalizado(juego && juego.nombre);
 
-  function crearTabla(lista, esJunior){
-    const table = document.createElement("table");
-    table.className = "tabla";
-    const thead = document.createElement("thead");
-    thead.innerHTML = esJunior ? "<tr><th>Aciertos</th><th>Ganadores</th><th>Premio</th></tr>" : "<tr><th>Aciertos</th><th>Ganadores</th><th>Premio</th></tr>";
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    (lista || []).forEach(r => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = "<td>"+r.aciertos+"</td><td>"+r.ganadores+"</td><td>"+(r.premio || "-")+"</td>";
-      tbody.appendChild(tr);
+    if(n.includes("sale o sale")){
+      const valsSale = [];
+      ((juego && juego.ganadores) || []).forEach(g => {
+        const raw = String(g.aciertos || "").replace(/[^\d]/g, "");
+        if(raw) valsSale.push(Number(raw));
+      });
+      if(valsSale.includes(hits)) return "confirmado";
+      if(hits >= 5) return "consulta";
+      return "none";
+    }
+
+    if(n.includes("desquite")){
+      return hits === 6 ? "confirmado" : "none";
+    }
+
+    if(n.includes("tradicional") || n.includes("match")){
+      return hits >= 4 ? "confirmado" : "none";
+    }
+
+    const vals = [];
+    ((juego && juego.ganadores) || []).forEach(g => {
+      const raw = String(g.aciertos || "").replace(/[^\d]/g, "");
+      if(raw) vals.push(Number(raw));
     });
-    table.appendChild(tbody);
-    return table;
+    return vals.includes(hits) ? "confirmado" : "none";
+  }
+
+  function analizarJugadaEnSorteo(pick, sorteo){
+    const pickSet = new Set((pick.numeros || []).map(fmt2));
+    const plusElegido = fmtPlus(pick.plus);
+    const plusHit = plusElegido !== "" && plusElegido === fmtPlus(sorteo.numeroPlus);
+    const lines = (sorteo.juegos || []).map(j => {
+      const nums = (j.numeros || []).map(fmt2);
+      const hits = nums.filter(n => pickSet.has(n)).length;
+      const estadoPremio = estadoPremioLinea(j, hits);
+      const premioBase = estadoPremio === "confirmado";
+      const premioConsulta = estadoPremio === "consulta";
+      const premioPlus = (hits === 6 && plusHit);
+      return {
+        nombre:j.nombre,
+        numeros:nums,
+        hits:hits,
+        estadoPremio:estadoPremio,
+        premioBase:premioBase,
+        premioConsulta:premioConsulta,
+        premioPlus:premioPlus,
+        ganadores:j.ganadores || []
+      };
+    });
+    return {
+      plusHit,
+      lines,
+      anyConfirmed: lines.some(l => l.premioBase || l.premioPlus),
+      anyPending: lines.some(l => l.premioConsulta),
+      anyPrize: lines.some(l => l.premioBase || l.premioPlus || l.premioConsulta),
+      bestHits: Math.max.apply(null, lines.map(l => l.hits))
+    };
+  }
+
+  function claseLinea(l){
+    return l.premioConsulta ? "section-header consulta" : "section-header";
+  }
+
+  function textoEstadoPremio(ana){
+    if(ana.anyConfirmed) return "Jugada con premio en el último sorteo";
+    if(ana.anyPending) return "Jugada con posible premio: revisá la categoría Sale o Sale";
+    return "Sin premios en el último sorteo";
+  }
+
+  function drawTable(ganadores){
+    if(!ganadores || !ganadores.length) return "";
+    return '<table class="tabla"><thead><tr><th>Aciertos</th><th>Ganadores</th><th>Premio</th></tr></thead><tbody>' +
+      ganadores.map(g => '<tr><td>'+g.aciertos+'</td><td>'+g.ganadores+'</td><td>'+g.premio+'</td></tr>').join("") +
+      '</tbody></table>';
   }
 
   function renderUltimo(){
-    $("ultimo-fecha").textContent = ULTIMO.fecha;
-    $("ultimo-nro").textContent = "Sorteo N° " + ULTIMO.nro;
-    $("ultimo-pozo").textContent = "Próximo sorteo " + ULTIMO.proximo.replace("Domingo ","") + " · " + ULTIMO.pozo;
+    document.getElementById("ultimo-fecha").textContent = fechaConDia(ULTIMO_SORTEO.fechaTexto);
+    document.getElementById("ultimo-nro").textContent = "Sorteo N° " + ULTIMO_SORTEO.numeroSorteo;
+    document.getElementById("ultimo-pozo").textContent = ULTIMO_SORTEO.pozoAcumuladoTexto + " • Plus " + fmtPlus(ULTIMO_SORTEO.numeroPlus);
 
-    const cont = $("ultimo-secciones");
+    const cont = document.getElementById("ultimo-secciones");
     cont.innerHTML = "";
-    cont.appendChild(crearSeccionNumeros("Brinco", ULTIMO.brinco));
-    cont.appendChild(crearSeccionNumeros("Brinco Junior Siempre Sale", ULTIMO.junior));
+    ULTIMO_SORTEO.juegos.forEach(j => {
+      const sec = document.createElement("div");
+      sec.className = "section";
+      sec.innerHTML =
+        '<div class="section-header">'+ j.nombre +'</div>' +
+        '<div class="section-body">'+ buildBallsHTML(j.numeros) +'</div>';
+      cont.appendChild(sec);
+    });
   }
 
-  function renderDetallesUltimo(){
-    $("detalle-fecha").textContent = ULTIMO.fecha;
-    $("detalle-nro").textContent = "Sorteo N° " + ULTIMO.nro;
-    const cont = $("detalle-tablas");
+  function renderUltimoDetalles(){
+    document.getElementById("detalle-fecha").textContent = fechaConDia(ULTIMO_SORTEO.fechaTexto);
+    document.getElementById("detalle-nro").textContent = "Sorteo N° " + ULTIMO_SORTEO.numeroSorteo + " • Número Plus " + fmtPlus(ULTIMO_SORTEO.numeroPlus);
+    const cont = document.getElementById("detalle-tablas");
     cont.innerHTML = "";
-    const secB = crearSeccionNumeros("Brinco", ULTIMO.brinco);
-    secB.querySelector(".section-body").after(crearTabla(ULTIMO.premiosBrinco));
-    cont.appendChild(secB);
-    const secJ = crearSeccionNumeros("Brinco Junior", ULTIMO.junior);
-    secJ.querySelector(".section-body").after(crearTabla(ULTIMO.premiosJunior, true));
-    cont.appendChild(secJ);
-    $("detalle-nota").textContent = ULTIMO.nota || "";
+    ULTIMO_SORTEO.juegos.forEach(j => {
+      const block = document.createElement("div");
+      block.className = "section";
+      block.style.marginTop = "10px";
+      block.innerHTML =
+        '<div class="section-header">'+ j.nombre +'</div>' +
+        '<div class="section-body">'+ buildBallsHTML(j.numeros, null, null) +'</div>' +
+        drawTable(j.ganadores);
+      cont.appendChild(block);
+    });
+    document.getElementById("detalle-nota").textContent = "Número Plus del sorteo cargado: " + fmtPlus(ULTIMO_SORTEO.numeroPlus) + ". Si una jugada hace 6 aciertos y además coincide el Plus, la app la marca como premio adicional.";
   }
+
+  function showUltimoScreen(which){
+    document.querySelectorAll("#tab-ultimo .screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("ultimo-screen-" + which).classList.add("active");
+    document.getElementById("sub-ultimo").textContent = which === "main" ? "Último sorteo" : "Detalles";
+    if(which === "main") aplicarActualizacionPendienteLoto();
+  }
+
+  let jugadas = [];
+  let jugadaTemporal = null;
+  let idxEdicion = -1;
+  let compartirSeleccionadas = new Set();
 
   function cargarJugadas(){
     try{
-      const data = JSON.parse(safeLSGet(STORAGE_JUGADAS) || "[]");
-      jugadas = Array.isArray(data) ? data.filter(j => validNums(j.numeros)).map((j,i)=>({
-        id:j.id || (Date.now()+"-"+i),
-        nombre:j.nombre || ("Jugada " + (i+1)),
-        numeros:sortedNums(j.numeros),
-        favoritaOrden: j.favoritaOrden || null,
-        creada:j.creada || Date.now()+i,
-        fecha:j.fecha || fechaDesdeTimestamp(j.creada) || ""
-      })) : [];
+      jugadas = JSON.parse(localStorage.getItem(STORAGE_JUGADAS) || "[]");
+      if(!Array.isArray(jugadas)) jugadas = [];
+      jugadas = jugadas.map((j, i) => normalizarJugada(j, i));
     }catch(e){ jugadas = []; }
   }
-  function guardarJugadas(){ safeLSSet(STORAGE_JUGADAS, JSON.stringify(jugadas)); }
+  function guardarJugadas(){
+    try{ localStorage.setItem(STORAGE_JUGADAS, JSON.stringify(jugadas)); }catch(e){}
+    try{ if(typeof refrescarCompartirJugadas === "function") refrescarCompartirJugadas(); }catch(e){}
+  }
 
-  function jugadasOrdenadasConIndice(){
-    return jugadas.map((j,i)=>({j,i})).sort((a,b)=>{
-      const af = a.j.favoritaOrden || 999999999;
-      const bf = b.j.favoritaOrden || 999999999;
-      if(af !== bf) return af - bf;
-      return (a.j.creada || 0) - (b.j.creada || 0);
+  function fechaActualTexto(){
+    const f = new Date();
+    return fmt2(f.getDate()) + "/" + fmt2(f.getMonth() + 1) + "/" + f.getFullYear();
+  }
+
+  function normalizarJugada(j, i){
+    const favRaw = j && (j.favoritoAt || j.favAt || j.favoritaAt);
+    const favNum = favRaw ? Number(favRaw) : 0;
+    return {
+      nombre: j && j.nombre ? j.nombre : ("Jugada " + (i + 1)),
+      numeros: sortNums((j && j.numeros) || []),
+      plus: fmtPlus(j && j.plus) || "0",
+      fecha: j && j.fecha ? String(j.fecha) : "",
+      favoritoAt: favNum > 0 ? favNum : null
+    };
+  }
+
+  function claveJugada(pick){
+    // Detecta duplicados SOLO por los 6 números principales.
+    // El Número Plus no importa para considerar una jugada repetida.
+    return sortNums((pick && pick.numeros) || []).slice(0,6).join("-");
+  }
+
+  function jugadaYaExiste(pick, ignorarIndex){
+    const clave = claveJugada(pick);
+    return jugadas.some((j, i) => {
+      if(typeof ignorarIndex === "number" && i === ignorarIndex) return false;
+      return claveJugada(j) === clave;
     });
   }
 
-  function premioBrincoPorAciertos(sorteo, aciertos){
-    if(aciertos >= 6) return "Brinco: 6 aciertos";
-    if(aciertos >= 5) return "Brinco: 5 aciertos";
-    if(aciertos >= 4) return "Brinco: 4 aciertos";
-    if(aciertos >= 3) return "Brinco: 3 aciertos";
-    return "";
-  }
-  function premioJuniorPorAciertos(sorteo, aciertos){
-    const filas = (sorteo && sorteo.premiosJunior) || [];
-    const filaPremio = filas.find(r => /^\d+$/.test(String(r.aciertos || "")));
-    const minimo = filaPremio ? parseInt(filaPremio.aciertos, 10) : 5;
-    if(aciertos >= minimo) return "Brinco Junior: " + aciertos + " aciertos";
-    return "";
-  }
-  function resultadoJugada(nums, sorteo){
-    const aB = hitCount(nums, sorteo.brinco);
-    const aJ = hitCount(nums, sorteo.junior);
-    const premios = [];
-    const pB = premioBrincoPorAciertos(sorteo, aB);
-    const pJ = premioJuniorPorAciertos(sorteo, aJ);
-    if(pB) premios.push(pB);
-    if(pJ) premios.push(pJ);
-    return {aB, aJ, premios, gana:premios.length>0};
+  function avisarJugadaDuplicada(){
+    mostrarToast("Números ya agregados");
   }
 
-  function existeDuplicada(nums, exceptIndex){
-    const key = keyNums(nums);
-    return jugadas.some((j,i) => i !== exceptIndex && keyNums(j.numeros) === key);
+
+  function favoritosOrdenados(){
+    return jugadas
+      .map((j, i) => ({j:j, i:i, t:Number(j && j.favoritoAt ? j.favoritoAt : 0)}))
+      .filter(x => x.t > 0)
+      .sort((a,b) => (a.t - b.t) || (a.i - b.i));
   }
 
-  function renderJugadas(){
-    const lista = $("lista-jugadas");
+  function ordenVisualJugadas(){
+    const favs = favoritosOrdenados();
+    const usados = new Set(favs.map(x => x.i));
+    const normales = jugadas
+      .map((j, i) => i)
+      .filter(i => !usados.has(i));
+    return favs.map(x => x.i).concat(normales);
+  }
+
+  function numeroFavoritoPorIndice(idx){
+    const favs = favoritosOrdenados();
+    const pos = favs.findIndex(x => x.i === idx);
+    return pos >= 0 ? (pos + 1) : "";
+  }
+
+  function toggleFavoritoJugada(idx){
+    if(!jugadas[idx]) return;
+    if(jugadas[idx].favoritoAt){
+      jugadas[idx].favoritoAt = null;
+      mostrarToast("Favorito quitado");
+    }else{
+      jugadas[idx].favoritoAt = Date.now();
+      mostrarToast("Jugada marcada como favorita");
+    }
+    guardarJugadas();
+    renderTodoJugadas();
+  }
+
+  function caritaResultado(ana){
+    if(ana && ana.anyConfirmed) return "😊";
+    if(ana && ana.anyPending) return "🤔";
+    return "😢";
+  }
+
+  function renderListaJugadas(){
+    const lista = document.getElementById("lista-jugadas");
     lista.innerHTML = "";
-    if(jugadas.length > 4) lista.classList.add("jugadas-scroll-box"); else lista.classList.remove("jugadas-scroll-box");
-    if(jugadas.length === 0){
-      const div = document.createElement("div");
-      div.className = "small center";
-      div.style.padding = "14px 8px";
-      div.textContent = "Todavía no agregaste jugadas.";
-      lista.appendChild(div);
-      actualizarSelectJugadasUltimos();
+    lista.classList.toggle("jugadas-scroll-box", jugadas.length > 4);
+
+    if(!jugadas.length){
+      lista.classList.remove("jugadas-scroll-box");
+      lista.innerHTML = '<div class="small center" style="padding:10px 0">No agregaste jugadas.</div>';
+      llenarSelectJugadas();
       return;
     }
-    const maxFav = Math.max(0, ...jugadas.map(j => j.favoritaOrden || 0));
-    jugadasOrdenadasConIndice().forEach(({j,i}) => {
-      const res = resultadoJugada(j.numeros, ULTIMO);
+
+    ordenVisualJugadas().forEach((i) => {
+      const j = jugadas[i];
+      if(!j) return;
+
+      const ana = analizarJugadaEnSorteo(j, ULTIMO_SORTEO);
       const item = document.createElement("div");
-      item.className = "list-item " + (res.gana ? "win" : "lose");
-      item.addEventListener("click", function(){ abrirDetalleJugada(i); });
-      const favLabel = j.favoritaOrden ? "⭐" + j.favoritaOrden : "☆";
+      item.className = "list-item " + (ana.anyConfirmed ? "win" : (ana.anyPending ? "pending" : "lose"));
+      const titulo = escapeHtml(j.nombre || ("Jugada " + (i+1)));
+      const fecha = j.fecha ? " (" + escapeHtml(j.fecha) + ")" : "";
+      const favNro = numeroFavoritoPorIndice(i);
+      const favTexto = j.favoritoAt ? ("⭐" + favNro) : "☆";
+      const favTitle = j.favoritoAt ? "Quitar favorito" : "Marcar favorito";
+
       item.innerHTML =
         '<div class="item-main">' +
-          '<div class="item-title">' + escapeHTML(nombreConFecha(j)) + '</div>' +
-          '<div class="item-nums">' + numsText(j.numeros) + '</div>' +
-          '<div class="item-note">' + (res.gana ? 'Con premio en último sorteo' : 'Sin premio en último sorteo') + '</div>' +
+          '<div class="item-title">' + titulo + fecha + '</div>' +
+          '<div class="item-nums">' + sortNums(j.numeros).join("-") + '</div>' +
+          '<div class="item-plus">Plus ' + fmtPlus(j.plus) + '</div>' +
         '</div>' +
         '<div class="item-actions">' +
+          '<button class="fav-btn ' + (j.favoritoAt ? "on" : "") + '" data-fav="'+i+'" type="button" title="'+ favTitle +'">' + favTexto + '</button>' +
+          '<span class="estado-carita" title="Estado de la jugada">' + caritaResultado(ana) + '</span>' +
           '<span class="item-detalles">Detalles</span>' +
-          '<span class="estado-carita">' + (res.gana ? '🏆' : '😔') + '</span>' +
-          '<button class="fav-btn ' + (j.favoritaOrden ? 'on' : '') + '" data-act="fav">' + favLabel + '</button>' +
-          '<button class="icon-btn icon-edit" data-act="edit">✏️</button>' +
-          '<button class="icon-btn icon-del" data-act="del">🗑️</button>' +
+          '<button class="icon-btn icon-edit" data-edit="'+i+'" type="button">✎</button>' +
+          '<button class="icon-btn icon-del" data-del="'+i+'" type="button">✕</button>' +
         '</div>';
-      item.querySelector('[data-act="fav"]').addEventListener("click", function(ev){
-        ev.stopPropagation();
-        if(j.favoritaOrden) j.favoritaOrden = null;
-        else j.favoritaOrden = maxFav + 1;
-        guardarJugadas(); renderJugadas(); showToast(j.favoritaOrden ? "Jugada marcada como favorita" : "Jugada quitada de favoritas");
+
+      item.addEventListener("click", (e) => {
+        if(e.target.closest("[data-edit]") || e.target.closest("[data-del]") || e.target.closest("[data-fav]")) return;
+        abrirDetalleJugada(i);
       });
-      item.querySelector('[data-act="edit"]').addEventListener("click", function(ev){ ev.stopPropagation(); abrirEditar(i); });
-      item.querySelector('[data-act="del"]').addEventListener("click", function(ev){ ev.stopPropagation(); confirmar("Borrar jugada", "¿Querés borrar esta jugada?", function(){ jugadas.splice(i,1); guardarJugadas(); renderJugadas(); showToast("Jugada borrada"); }); });
+
+      item.querySelector("[data-fav]").addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFavoritoJugada(i);
+      });
+
+      item.querySelector("[data-edit]").addEventListener("click", (e) => {
+        e.stopPropagation();
+        editarJugada(i);
+      });
+
+      item.querySelector("[data-del]").addEventListener("click", (e) => {
+        e.stopPropagation();
+        confirmar("¿Eliminar esta jugada?", "Esta acción no se puede deshacer.", () => {
+          jugadas.splice(i,1);
+          guardarJugadas();
+          renderTodoJugadas();
+          mostrarToast("Jugada eliminada");
+        });
+      });
+
       lista.appendChild(item);
     });
-    actualizarSelectJugadasUltimos();
+
+    llenarSelectJugadas();
   }
 
-  function escapeHTML(str){
-    return String(str || "").replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
-  }
-
-  function abrirDetalleJugada(i){
-    detalleIndex = i;
-    const j = jugadas[i];
-    if(!j) return;
-    $("detalle-jugada-titulo").textContent = nombreConFecha(j);
-    renderBalls("detalle-jugada-bolas", j.numeros);
-    renderControlSorteo($("detalle-jugada-ultimo"), j.numeros, ULTIMO, true);
-    pantallaDentro("tab-jugadas", "jug-screen-detalle");
-  }
-
-  function renderControlSorteo(cont, nums, sorteo, incluirTitulo){
-    cont.innerHTML = "";
-    const res = resultadoJugada(nums, sorteo);
-    const box = document.createElement("div");
-    box.className = "section";
-    const head = document.createElement("div");
-    head.className = "section-header";
-    head.textContent = incluirTitulo ? ("Control contra Sorteo N° " + sorteo.nro) : ("Sorteo N° " + sorteo.nro + " · " + sorteo.fechaCorta);
-    const body = document.createElement("div");
-    body.style.padding = "10px";
-
-    const msg = document.createElement("div");
-    msg.className = "center";
-    msg.style.fontWeight = "950";
-    msg.style.margin = "0 0 10px";
-    msg.style.color = res.gana ? "var(--ok)" : "var(--danger)";
-    msg.textContent = res.gana ? ("✅ " + res.premios.join(" · ")) : "❌ Sin premio";
-    body.appendChild(msg);
-
-    const secB = crearSeccionNumeros("Brinco · " + res.aB + " aciertos", sorteo.brinco, nums.filter(n => sorteo.brinco.includes(n)));
-    body.appendChild(secB);
-    const secJ = crearSeccionNumeros("Brinco Junior · " + res.aJ + " aciertos", sorteo.junior, nums.filter(n => sorteo.junior.includes(n)));
-    body.appendChild(secJ);
-
-    if(res.gana){
-      const tablaTitle = document.createElement("div");
-      tablaTitle.className = "small center";
-      tablaTitle.style.marginTop = "10px";
-      tablaTitle.textContent = "Revisá la tabla de premios del sorteo.";
-      body.appendChild(tablaTitle);
-    }
-    box.appendChild(head); box.appendChild(body); cont.appendChild(box);
-  }
-
-  function abrirEditar(i){
-    editIndex = i;
-    const j = jugadas[i];
-    if(!j) return;
-    editNumeros = clone(j.numeros);
-    $("input-editar-nombre").value = j.nombre;
-    $("editar-error").textContent = "";
-    renderBalls("editar-preview", editNumeros);
-    openModal($("modal-editar"));
-  }
-
-  function confirmar(titulo, texto, cb){
-    $("confirmar-titulo").textContent = titulo;
-    $("confirmar-texto").textContent = texto;
-    confirmarCallback = cb;
-    openModal($("modal-confirmar"));
-  }
-
-  function guardarNueva(nombre, nums){
-    if(!validNums(nums)){ showToast("Elegí 6 números válidos"); return false; }
-    if(existeDuplicada(nums, -1)){ showToast("Números ya agregados"); return false; }
-    const ahora = Date.now();
-    jugadas.push({id:String(ahora), nombre:nombre || ("Jugada " + (jugadas.length+1)), numeros:sortedNums(nums), favoritaOrden:null, creada:ahora, fecha:obtenerFechaHoy()});
-    guardarJugadas(); renderJugadas(); showToast("Jugada guardada"); return true;
-  }
-
-  function abrirGuardar(nums, nombreSugerido){
-    nuevaPendiente = sortedNums(nums);
-    $("input-guardar-nombre").value = nombreSugerido || ("Jugada " + (jugadas.length + 1));
-    $("guardar-error").textContent = "";
-    renderBalls("guardar-preview", nuevaPendiente);
-    openModal($("modal-guardar"));
-  }
-
-  /* Picker */
-  function construirPicker(){
-    const grid = $("picker-grid");
-    grid.innerHTML = "";
-    for(let i=0;i<=MAX_NUM;i++){
-      const n = pad(i);
-      const btn = document.createElement("button");
-      btn.className = "num-btn";
-      btn.type = "button";
-      btn.dataset.num = n;
-      btn.textContent = n;
-      btn.addEventListener("click", function(){ togglePick(n); });
-      grid.appendChild(btn);
+  // Compartir jugadas
+  function formatoCompartirJugada(jugada, idx){
+    try{
+      const nums = sortNums((jugada && jugada.numeros) ? jugada.numeros : []);
+      const plus = fmtPlus(jugada && jugada.plus) || "0";
+      if(nums.length < 6) return "";
+      let linea = nums.slice(0,6).map(fmt2).join("-") + " Plus " + plus;
+      const favNro = (typeof idx === "number") ? numeroFavoritoPorIndice(idx) : "";
+      if(jugada && jugada.favoritoAt && favNro){
+        linea += " ⭐" + favNro;
+      }
+      return linea;
+    }catch(e){
+      return "";
     }
   }
-  function openPicker(mode, initial, after){
-    pickerSuspendidoPorCambioTab = false;
-    pickerMode = mode;
-    pickerAfter = after || null;
-    pickerSelected = sortedNums(initial || []);
-    $("picker-title").textContent = "Elegí tus 6 números";
-    $("picker-sub").textContent = "Brinco: números del 00 al 39";
-    updatePicker();
-    openModal($("picker-overlay"));
-  }
-  function togglePick(n){
-    if(pickerSelected.includes(n)) pickerSelected = pickerSelected.filter(x => x !== n);
-    else{
-      if(pickerSelected.length >= PICK_COUNT){ showToast("Solo podés elegir 6 números"); return; }
-      pickerSelected.push(n);
-    }
-    pickerSelected = sortedNums(pickerSelected);
-    updatePicker();
-    if(pickerSelected.length === PICK_COUNT){
-      setTimeout(function(){
-        cerrarPicker();
-        if(typeof pickerAfter === "function") pickerAfter(clone(pickerSelected));
-      }, 180);
-    }
-  }
-  function updatePicker(){
-    $("picker-count").textContent = "Seleccionados: " + pickerSelected.length + " / " + PICK_COUNT;
-    renderBalls("picker-selected-balls", pickerSelected, pickerSelected);
-    document.querySelectorAll(".num-btn").forEach(btn => btn.classList.toggle("selected", pickerSelected.includes(btn.dataset.num)));
-  }
 
-  /* Últimos 10 */
-  function actualizarSelectJugadasUltimos(){
-    const sel = $("ultimos-select-jugada");
-    if(!sel) return;
-    const prev = sel.value;
-    sel.innerHTML = '<option value="">— Seleccionar —</option>';
-    jugadasOrdenadasConIndice().forEach(({j,i}) => {
-      const opt = document.createElement("option");
-      opt.value = String(i);
-      opt.textContent = (j.favoritaOrden ? "⭐"+j.favoritaOrden+" · " : "") + nombreConFecha(j) + " · " + numsText(j.numeros);
-      sel.appendChild(opt);
+  function textoCompartirSeleccionadas(){
+    const lineas = [];
+    ordenVisualJugadas().forEach(idx => {
+      if(!compartirSeleccionadas.has(idx)) return;
+      const j = jugadas[idx];
+      const linea = formatoCompartirJugada(j, idx);
+      if(linea) lineas.push(linea);
     });
-    if(prev && sel.querySelector('option[value="'+prev+'"]')) sel.value = prev;
+    return lineas.join("\n");
   }
-  function renderSelectSorteos(){
-    const sel = $("ultimos-select-sorteo");
-    sel.innerHTML = "";
-    ULTIMOS.forEach((s,idx)=>{
-      const opt = document.createElement("option");
-      opt.value = String(idx);
-      opt.textContent = "Sorteo " + s.nro + " · " + s.fechaCorta;
-      sel.appendChild(opt);
-    });
-  }
-  function abrirUltimos(){
-    actualizarSelectJugadasUltimos();
-    renderSelectSorteos();
-    if(!ultimosNums.length && jugadas.length){
-      const first = jugadasOrdenadasConIndice()[0];
-      if(first){ ultimosNums = clone(first.j.numeros); $("ultimos-select-jugada").value = String(first.i); }
-    }
-    renderBalls("ultimos-pick", ultimosNums);
-    renderUltimosResultado();
-    pantallaDentro("tab-jugadas", "jug-screen-ultimos");
-  }
-  function renderUltimosResultado(){
-    const cont = $("ultimos-resultado");
-    if(!ultimosNums.length){
-      cont.innerHTML = '<div class="small center" style="padding:12px">Elegí una jugada o números para controlar.</div>';
-      return;
-    }
-    const s = ULTIMOS[parseInt($("ultimos-select-sorteo").value || "0",10)] || ULTIMOS[0];
-    renderControlSorteo(cont, ultimosNums, s, false);
-    const lastSection = cont.querySelector(".section");
-    if(lastSection){
-      const extra = document.createElement("div");
-      extra.style.padding = "0 10px 10px";
-      extra.appendChild(crearTabla(s.premiosBrinco));
-      const jrTitle = document.createElement("div");
-      jrTitle.className = "small center";
-      jrTitle.style.marginTop = "8px";
-      jrTitle.textContent = "Premios Brinco Junior";
-      extra.appendChild(jrTitle);
-      extra.appendChild(crearTabla(s.premiosJunior, true));
-      lastSection.appendChild(extra);
+
+  function actualizarPreviewCompartir(){
+    const txt = document.getElementById("texto-compartir-jugadas");
+    if(txt) txt.value = textoCompartirSeleccionadas();
+
+    const estado = document.getElementById("estado-compartir-jugadas");
+    if(estado){
+      const c = compartirSeleccionadas.size;
+      estado.textContent = c ? (c + " jugada" + (c === 1 ? "" : "s") + " seleccionada" + (c === 1 ? "" : "s")) : "Seleccioná al menos una jugada.";
     }
   }
 
-  /* Compartir */
-  function abrirCompartir(){
-    compartirSeleccionadas = new Set(jugadasOrdenadasConIndice().map(x => x.i));
-    renderCompartir();
-    openModal($("modal-compartir"));
-  }
-  function textoCompartir(){
-    const seleccion = jugadasOrdenadasConIndice().filter(({i}) => compartirSeleccionadas.has(i));
-    if(!seleccion.length) return "";
-    const lines = ["Mis jugadas de Brinco:"];
-    seleccion.forEach(({j}) => {
-      lines.push((j.favoritaOrden ? "⭐"+j.favoritaOrden+" " : "") + numsText(j.numeros));
-    });
-    return lines.join("\n");
-  }
-  function renderCompartir(){
-    const list = $("share-list");
-    list.innerHTML = "";
+  function renderCompartirJugadas(){
+    const lista = document.getElementById("lista-compartir-jugadas");
+    if(!lista) return;
+    lista.innerHTML = "";
+
     if(!jugadas.length){
-      list.innerHTML = '<div class="share-empty">No hay jugadas para compartir.</div>';
-      $("share-preview").value = "";
+      lista.innerHTML = '<div class="share-empty">No tenés jugadas guardadas para compartir.</div>';
+      compartirSeleccionadas.clear();
+      actualizarPreviewCompartir();
       return;
     }
-    jugadasOrdenadasConIndice().forEach(({j,i}) => {
+
+    Array.from(compartirSeleccionadas).forEach(idx => {
+      if(!jugadas[idx]) compartirSeleccionadas.delete(idx);
+    });
+
+    ordenVisualJugadas().forEach((i) => {
+      const j = jugadas[i];
+      if(!j) return;
+
       const row = document.createElement("div");
       row.className = "share-row" + (compartirSeleccionadas.has(i) ? " on" : "");
-      row.innerHTML = '<div class="share-check">' + (compartirSeleccionadas.has(i) ? '✓' : '') + '</div><div class="share-info"><div class="share-name">' + escapeHTML(nombreConFecha(j)) + '</div><div class="share-nums">' + (j.favoritaOrden ? '⭐'+j.favoritaOrden+' · ' : '') + numsText(j.numeros) + '</div></div>';
-      row.querySelector(".share-check").addEventListener("click", function(){
-        if(compartirSeleccionadas.has(i)) compartirSeleccionadas.delete(i); else compartirSeleccionadas.add(i);
-        renderCompartir();
+
+      const check = document.createElement("div");
+      check.className = "share-check";
+      check.textContent = compartirSeleccionadas.has(i) ? "✓" : "";
+
+      const info = document.createElement("div");
+      info.className = "share-info";
+
+      const name = document.createElement("div");
+      name.className = "share-name";
+      name.textContent = (j.nombre || ("Jugada " + (i + 1))) + (j.fecha ? " (" + j.fecha + ")" : "");
+
+      const nums = document.createElement("div");
+      nums.className = "share-nums";
+      nums.textContent = formatoCompartirJugada(j, i);
+
+      info.appendChild(name);
+      info.appendChild(nums);
+      row.appendChild(check);
+      row.appendChild(info);
+
+      check.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if(compartirSeleccionadas.has(i)) compartirSeleccionadas.delete(i);
+        else compartirSeleccionadas.add(i);
+        renderCompartirJugadas();
       });
-      row.addEventListener("click", function(e){
-        if(e.target.classList.contains("share-check")) return;
-        if(compartirSeleccionadas.has(i)) compartirSeleccionadas.delete(i); else compartirSeleccionadas.add(i);
-        renderCompartir();
+
+      row.addEventListener("click", () => {
+        if(compartirSeleccionadas.has(i)) compartirSeleccionadas.delete(i);
+        else compartirSeleccionadas.add(i);
+        renderCompartirJugadas();
       });
-      list.appendChild(row);
+
+      lista.appendChild(row);
     });
-    $("share-preview").value = textoCompartir();
-    $("share-status").textContent = compartirSeleccionadas.size ? (compartirSeleccionadas.size + " jugada(s) seleccionada(s)") : "Seleccioná al menos una jugada";
-  }
-  function copiarTexto(txt){
-    if(!txt){ showToast("No hay jugadas seleccionadas"); return; }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(()=>showToast("Texto copiado"), ()=>fallbackCopy(txt));
-    }else fallbackCopy(txt);
-  }
-  function fallbackCopy(txt){
-    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); showToast("Texto copiado"); }catch(e){ showToast("No se pudo copiar"); }
-    document.body.removeChild(ta);
-  }
-  function compartirWhatsApp(){
-    const txt = textoCompartir();
-    if(!txt){ showToast("No hay jugadas seleccionadas"); return; }
-    const encoded = encodeURIComponent(txt);
-    try{ window.location.href = "whatsapp://send?text=" + encoded; }
-    catch(e){ window.open("https://wa.me/?text=" + encoded, "_blank"); }
-    setTimeout(function(){
-      try{ window.open("https://wa.me/?text=" + encoded, "_blank"); }catch(e){}
-    }, 700);
+
+    actualizarPreviewCompartir();
   }
 
-  /* Ruleta */
-  function generarRuleta(){
-    const pool = [];
-    for(let i=0;i<=MAX_NUM;i++) pool.push(pad(i));
-    for(let i=pool.length-1;i>0;i--){
-      const j = Math.floor(Math.random()*(i+1));
-      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+  function refrescarCompartirJugadas(){
+    const modal = document.getElementById("modal-compartir-jugadas");
+    if(modal && modal.style.display === "flex"){
+      renderCompartirJugadas();
     }
-    ruletaNums = sortedNums(pool.slice(0,PICK_COUNT));
-    renderBalls("ruleta-bolas", ruletaNums);
   }
 
-  function initEvents(){
-    document.querySelectorAll(".btn-theme").forEach(b => b.addEventListener("click", toggleTema));
-    document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
-
-    $("btn-ultimo-detalles").addEventListener("click", function(){ renderDetallesUltimo(); pantallaDentro("tab-ultimo", "ultimo-screen-detalles"); $("sub-ultimo").textContent = "Detalles"; });
-    $("btn-ultimo-volver").addEventListener("click", function(){ pantallaDentro("tab-ultimo", "ultimo-screen-main"); $("sub-ultimo").textContent = "Último sorteo"; });
-
-    $("btn-agregar-jugada").addEventListener("click", function(){ openPicker("add", [], nums => abrirGuardar(nums, "Jugada " + (jugadas.length + 1))); });
-    $("btn-volver-jugadas").addEventListener("click", function(){ pantallaDentro("tab-jugadas", "jug-screen-main"); });
-    $("btn-ir-ultimos").addEventListener("click", abrirUltimos);
-    $("btn-volver-ultimos").addEventListener("click", function(){ pantallaDentro("tab-jugadas", "jug-screen-main"); });
-    $("btn-borrar-todas").addEventListener("click", function(){
-      if(!jugadas.length){ showToast("No hay jugadas para borrar"); return; }
-      confirmar("Borrar TODAS", "¿Seguro que querés borrar todas las jugadas guardadas?", function(){ jugadas = []; guardarJugadas(); renderJugadas(); showToast("Todas las jugadas fueron borradas"); });
-    });
-
-    $("guardar-cancelar").addEventListener("click", function(){ closeModal($("modal-guardar")); });
-    $("guardar-confirmar").addEventListener("click", function(){
-      const nombre = $("input-guardar-nombre").value.trim() || ("Jugada " + (jugadas.length + 1));
-      if(existeDuplicada(nuevaPendiente, -1)){ $("guardar-error").textContent = "Números ya agregados"; return; }
-      if(guardarNueva(nombre, nuevaPendiente)){ closeModal($("modal-guardar")); }
-    });
-
-    $("editar-cancelar").addEventListener("click", function(){ closeModal($("modal-editar")); });
-    $("editar-cambiar-numeros").addEventListener("click", function(){ closeModal($("modal-editar")); openPicker("edit", editNumeros, function(nums){ editNumeros = nums; renderBalls("editar-preview", editNumeros); openModal($("modal-editar")); }); });
-    $("editar-confirmar").addEventListener("click", function(){
-      if(editIndex < 0 || !jugadas[editIndex]) return;
-      const nombre = $("input-editar-nombre").value.trim() || jugadas[editIndex].nombre;
-      if(existeDuplicada(editNumeros, editIndex)){ $("editar-error").textContent = "Números ya agregados"; return; }
-      jugadas[editIndex].nombre = nombre;
-      jugadas[editIndex].numeros = sortedNums(editNumeros);
-      guardarJugadas(); renderJugadas(); closeModal($("modal-editar")); showToast("Jugada actualizada");
-      if(detalleIndex === editIndex) abrirDetalleJugada(editIndex);
-    });
-
-    $("confirmar-cancelar").addEventListener("click", function(){ closeModal($("modal-confirmar")); confirmarCallback = null; });
-    $("confirmar-aceptar").addEventListener("click", function(){ const cb = confirmarCallback; closeModal($("modal-confirmar")); confirmarCallback = null; if(typeof cb === "function") cb(); });
-
-    $("picker-close").addEventListener("click", function(){ cerrarPicker(); });
-    $("picker-cancel").addEventListener("click", function(){ cerrarPicker(); });
-
-    $("ultimos-select-jugada").addEventListener("change", function(){
-      const i = parseInt(this.value,10);
-      if(!isNaN(i) && jugadas[i]){ ultimosNums = clone(jugadas[i].numeros); renderBalls("ultimos-pick", ultimosNums); renderUltimosResultado(); }
-    });
-    $("ultimos-select-sorteo").addEventListener("change", renderUltimosResultado);
-    $("btn-ultimos-custom").addEventListener("click", function(){ openPicker("ultimos", ultimosNums, function(nums){ ultimosNums = nums; $("ultimos-select-jugada").value = ""; renderBalls("ultimos-pick", ultimosNums); renderUltimosResultado(); }); });
-
-    $("btn-compartir-jugadas").addEventListener("click", abrirCompartir);
-    $("share-close").addEventListener("click", function(){ closeModal($("modal-compartir")); });
-    $("share-all").addEventListener("click", function(){ compartirSeleccionadas = new Set(jugadasOrdenadasConIndice().map(x=>x.i)); renderCompartir(); });
-    $("share-none").addEventListener("click", function(){ compartirSeleccionadas = new Set(); renderCompartir(); });
-    $("share-copy").addEventListener("click", function(){ copiarTexto(textoCompartir()); });
-    $("share-wpp").addEventListener("click", compartirWhatsApp);
-
-    $("btn-ruleta-generar").addEventListener("click", generarRuleta);
-    $("btn-ruleta-guardar").addEventListener("click", function(){
-      if(!ruletaNums.length){ generarRuleta(); }
-      if(existeDuplicada(ruletaNums, -1)){ showToast("Números ya agregados"); return; }
-      abrirGuardar(ruletaNums, "Ruleta " + (jugadas.length + 1));
-    });
+  function abrirCompartirJugadas(){
+    cargarJugadas();
+    renderListaJugadas();
+    compartirSeleccionadas.clear();
+    for(let i = 0; i < jugadas.length; i++){
+      compartirSeleccionadas.add(i);
+    }
+    renderCompartirJugadas();
+    const modal = document.getElementById("modal-compartir-jugadas");
+    if(modal) modal.style.display = "flex";
   }
 
-  function iniciar(){
+  function cerrarCompartirJugadas(){
+    const modal = document.getElementById("modal-compartir-jugadas");
+    if(modal) modal.style.display = "none";
+  }
+
+  function seleccionarTodasCompartir(){
+    compartirSeleccionadas.clear();
+    for(let i = 0; i < jugadas.length; i++){
+      compartirSeleccionadas.add(i);
+    }
+    renderCompartirJugadas();
+  }
+
+  function limpiarCompartir(){
+    compartirSeleccionadas.clear();
+    renderCompartirJugadas();
+  }
+
+  function copiarTextoCompartir(){
+    const texto = textoCompartirSeleccionadas();
+    const estado = document.getElementById("estado-compartir-jugadas");
+
+    if(!texto){
+      if(estado) estado.textContent = "Seleccioná una o más jugadas.";
+      return Promise.resolve(false);
+    }
+
+    function ok(){
+      if(estado) estado.textContent = "Texto copiado ✅";
+      return true;
+    }
+
+    function copiarConTextareaOculto(){
+      try{
+        const tmp = document.createElement("textarea");
+        tmp.value = texto;
+        tmp.setAttribute("readonly", "readonly");
+        tmp.style.position = "fixed";
+        tmp.style.left = "-9999px";
+        tmp.style.top = "0";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.focus();
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        return ok();
+      }catch(e){
+        if(estado) estado.textContent = "No se pudo copiar automáticamente.";
+        return false;
+      }
+    }
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(texto).then(ok).catch(() => copiarConTextareaOculto());
+    }
+
+    return Promise.resolve(copiarConTextareaOculto());
+  }
+
+  function compartirTextoJugadas(){
+    const texto = textoCompartirSeleccionadas();
+    const estado = document.getElementById("estado-compartir-jugadas");
+
+    if(!texto){
+      if(estado) estado.textContent = "Seleccioná una o más jugadas.";
+      return;
+    }
+
+    const url = "whatsapp://send?text=" + encodeURIComponent(texto);
+
+    try{
+      if(estado) estado.textContent = "Abriendo WhatsApp...";
+      cerrarCompartirJugadas();
+    }catch(e){}
+
+    let enviado = false;
+
+    try{
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_top";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try{ document.body.removeChild(a); }catch(e){} }, 1200);
+      enviado = true;
+    }catch(e){}
+
+    if(!enviado){
+      try{
+        if(window.top){
+          window.top.location.href = url;
+          enviado = true;
+        }
+      }catch(e){}
+    }
+
+    if(!enviado){
+      try{
+        window.location.href = url;
+        enviado = true;
+      }catch(e){}
+    }
+
+    if(!enviado){
+      copiarTextoCompartir().then(() => {
+        if(estado) estado.textContent = "No se pudo abrir WhatsApp. Texto copiado ✅";
+      });
+    }
+  }
+
+  function renderDetalleJugadaUltimo(j){
+    document.getElementById("detalle-jugada-titulo").textContent = j.nombre || "Jugada";
+    document.getElementById("detalle-jugada-plus-label").textContent = "Número Plus: " + fmtPlus(j.plus);
+    document.getElementById("detalle-jugada-bolas").innerHTML = buildBallsHTML(sortNums(j.numeros), null, j.plus);
+
+    const ana = analizarJugadaEnSorteo(j, ULTIMO_SORTEO);
+    const pickSet = new Set(sortNums(j.numeros));
+    const cont = document.getElementById("detalle-jugada-ultimo");
+    cont.innerHTML =
+      '<div class="card">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+          '<div style="font-weight:900;font-size:15px">Último sorteo</div>' +
+          '<div class="small" style="font-weight:900">' + fechaConDia(ULTIMO_SORTEO.fechaTexto) + ' • Sorteo ' + ULTIMO_SORTEO.numeroSorteo + ' • Plus ' + fmtPlus(ULTIMO_SORTEO.numeroPlus) + '</div>' +
+        '</div>' +
+        '<div style="margin-top:10px;text-align:center;font-weight:900;font-size:16px">' + textoEstadoPremio(ana) + '</div>' +
+        '<div style="margin-top:8px;text-align:center;font-weight:900">' + (ana.plusHit ? 'Tu Plus coincide con el sorteo ✅' : 'Tu Plus no coincide') + '</div>' +
+        ana.lines.map(l => (
+          '<div class="section" style="margin-top:10px">' +
+            '<div class="' + claseLinea(l) + '">' + l.nombre + ' • ' + l.hits + ' aciertos' + (l.premioPlus ? ' • + PLUS' : '') + (l.premioConsulta ? ' • CONSULTAR' : '') + '</div>' +
+            '<div class="section-body">' + buildBallsHTML(l.numeros, pickSet) + '</div>' +
+          '</div>'
+        )).join("") +
+      '</div>';
+  }
+
+  function showJugScreen(which){
+    document.querySelectorAll("#tab-jugadas .screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("jug-screen-" + which).classList.add("active");
+    const map = {main:"Controlar jugadas", detalle:"Detalle", ultimos:"Últimos 10 sorteos"};
+    document.getElementById("sub-jugadas").textContent = map[which] || "Controlar jugadas";
+  }
+
+  let detalleJugadaActual = null;
+  function abrirDetalleJugada(i){
+    const j = jugadas[i];
+    if(!j) return;
+    detalleJugadaActual = j;
+    renderDetalleJugadaUltimo(j);
+    showJugScreen("detalle");
+  }
+
+  function llenarSelectJugadas(){
+    const sel = document.getElementById("ultimos-select-jugada");
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">— Ver sin jugada —</option>' +
+      jugadas.map((j,i) => '<option value="'+i+'">'+ escapeHtml(j.nombre || ("Jugada " + (i+1))) +' • Plus '+ fmtPlus(j.plus) +'</option>').join("");
+    if(jugadas[prev]) sel.value = prev;
+  }
+
+  function renderUltimosSelectSorteos(){
+    const sel = document.getElementById("ultimos-select-sorteo");
+    sel.innerHTML = HISTORIAL_COMPLETO.slice(0,10).map((s, i) =>
+      '<option value="'+i+'">'+ escapeHtml(fechaConDia(s.fechaTexto)) +' • Sorteo '+ s.numeroSorteo + ' • Plus ' + fmtPlus(s.numeroPlus) +'</option>'
+    ).join("");
+  }
+
+  function getUltimosPickActual(){
+    const idx = document.getElementById("ultimos-select-jugada").value;
+    if(idx !== "" && jugadas[idx]) return jugadas[idx];
+    return window._ultimosCustomPick || null;
+  }
+  function renderUltimosResultado(){
+    const pick = getUltimosPickActual();
+    const cont = document.getElementById("ultimos-resultado");
+    const lista = HISTORIAL_COMPLETO.slice(0,10);
+    const sorteo = lista[Number(document.getElementById("ultimos-select-sorteo").value) || 0];
+
+    if(!sorteo){
+      cont.innerHTML = '<div class="small center">No hay sorteos cargados.</div>';
+      return;
+    }
+
+    if(!pick){
+      cont.innerHTML =
+        '<div class="card">' +
+          '<div class="center" style="font-weight:900;font-size:16px">Detalle del sorteo</div>' +
+          '<div class="center" style="margin-top:6px;font-weight:900">' + escapeHtml(fechaConDia(sorteo.fechaTexto)) + ' • Sorteo ' + sorteo.numeroSorteo + '</div>' +
+          '<div class="center" style="margin-top:6px;font-weight:900">Plus del sorteo: ' + fmtPlus(sorteo.numeroPlus) + '</div>' +
+          '<div class="center" style="margin-top:8px;font-weight:800;font-size:13px;color:var(--muted)">Resultados oficiales sin comparación de jugada.</div>' +
+          (sorteo.juegos || []).map(j => (
+            '<div class="section" style="margin-top:10px">' +
+              '<div class="section-header">' + escapeHtml(j.nombre || '') + '</div>' +
+              '<div class="section-body">' + buildBallsHTML(j.numeros || []) + '</div>' +
+            '</div>'
+          )).join("") +
+        '</div>';
+      return;
+    }
+
+    const ana = analizarJugadaEnSorteo(pick, sorteo);
+    const pickSet = new Set(sortNums(pick.numeros));
+    cont.innerHTML =
+      '<div class="card">' +
+        '<div class="center" style="font-weight:900;font-size:16px">' + escapeHtml(fechaConDia(sorteo.fechaTexto)) + ' • Sorteo ' + sorteo.numeroSorteo + '</div>' +
+        '<div class="center" style="margin-top:6px;font-weight:900">Plus del sorteo: ' + fmtPlus(sorteo.numeroPlus) + ' • Tu Plus: ' + fmtPlus(pick.plus) + (ana.plusHit ? ' ✅' : '') + '</div>' +
+        '<div class="center" style="margin-top:8px;font-weight:900">' + textoEstadoPremio(ana) + '</div>' +
+        ana.lines.map(l => (
+          '<div class="section" style="margin-top:10px">' +
+            '<div class="' + claseLinea(l) + '">' + l.nombre + ' • ' + l.hits + ' aciertos' + (l.premioPlus ? ' • + PLUS' : '') + (l.premioConsulta ? ' • CONSULTAR' : '') + '</div>' +
+            '<div class="section-body">' + buildBallsHTML(l.numeros, pickSet) + '</div>' +
+          '</div>'
+        )).join("") +
+      '</div>';
+  }
+
+
+  function renderRuleta(pick){
+    const p = pick || generarJugadaAleatoria();
+    window._ruletaPick = p;
+    document.getElementById("ruleta-bolas").innerHTML = buildBallsHTML(sortNums(p.numeros), null, p.plus);
+    document.getElementById("ruleta-plus-label").textContent = "Número Plus: " + fmtPlus(p.plus);
+  }
+
+  function generarJugadaAleatoria(){
+    const bag = [];
+    for(let i=0;i<=45;i++) bag.push(fmt2(i));
+    const nums = [];
+    while(nums.length < 6){
+      const idx = Math.floor(Math.random() * bag.length);
+      nums.push(bag.splice(idx,1)[0]);
+    }
+    nums.sort((a,b)=>Number(a)-Number(b));
+    const plus = fmtPlus(Math.floor(Math.random() * 10));
+    return { numeros: nums, plus: plus };
+  }
+
+  function escapeHtml(str){
+    return String(str || "").replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+
+  // Picker
+  let pickerMain = [];
+  let pickerPlus = "";
+  let pickerCallback = null;
+  let pickerManual = false;
+  let pickerDirty = false;
+  let pickerSaveText = "Actualizar jugada";
+  function renderPicker(){
+    document.getElementById("picker-count").textContent = "Seleccionados: " + pickerMain.length + " / 6";
+    document.getElementById("picker-selected-balls").innerHTML = pickerMain.map(n => '<div class="ball hit">'+n+'</div>').join("");
+    document.getElementById("picker-plus-view").textContent = pickerPlus ? ("Número Plus: " + pickerPlus) : "Número Plus sin elegir";
+    document.querySelectorAll("#picker-grid-main .num-btn").forEach(btn => {
+      btn.classList.toggle("selected", pickerMain.includes(btn.dataset.n));
+    });
+    document.querySelectorAll("#picker-grid-plus .num-btn").forEach(btn => {
+      btn.classList.toggle("selected", pickerPlus === btn.dataset.n);
+    });
+
+    const btnSave = document.getElementById("picker-save");
+    const btnCancel = document.getElementById("picker-cancel");
+    if(btnSave){
+      btnSave.textContent = pickerSaveText;
+      btnSave.style.display = pickerManual ? "block" : "none";
+    }
+    if(btnCancel){
+      btnCancel.style.marginTop = pickerManual ? "10px" : "0";
+    }
+  }
+
+  function intentarGuardarPickerAuto(){
+    if(!pickerManual && pickerDirty && pickerMain.length === 6 && pickerPlus){
+      setTimeout(savePicker, 80);
+    }
+  }
+
+  function openPicker(initial, callback, opts){
+    opts = opts || {};
+    pickerMain = initial && initial.numeros ? sortNums(initial.numeros).slice(0,6) : [];
+    pickerPlus = initial ? fmtPlus(initial.plus) : "";
+    pickerCallback = callback || null;
+    pickerManual = !!opts.manual;
+    pickerDirty = false;
+    pickerSaveText = opts.saveText || (pickerManual ? "Actualizar jugada" : "Usar esta jugada");
+    document.getElementById("modal-picker").style.display = "flex";
+    renderPicker();
+  }
+
+  function closePicker(){
+    pickerSuspendidoPorCambioTab = false;
+    document.getElementById("modal-picker").style.display = "none";
+  }
+
+  function savePicker(){
+    if(pickerMain.length !== 6){
+      mostrarToast("Elegí 6 números");
+      return;
+    }
+    if(!pickerPlus){
+      mostrarToast("Elegí un Número Plus");
+      return;
+    }
+    closePicker();
+    if(pickerCallback) pickerCallback({numeros:sortNums(pickerMain), plus:pickerPlus});
+  }
+
+  function initPicker(){
+    const main = document.getElementById("picker-grid-main");
+    const plus = document.getElementById("picker-grid-plus");
+    for(let i=0;i<=45;i++){
+      const n = fmt2(i);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "num-btn";
+      b.dataset.n = n;
+      b.textContent = n;
+      b.addEventListener("click", () => {
+        const idx = pickerMain.indexOf(n);
+        if(idx !== -1) pickerMain.splice(idx,1);
+        else{
+          if(pickerMain.length >= 6){ mostrarToast("Solo 6 números"); return; }
+          pickerMain.push(n);
+          pickerMain.sort((a,b)=>Number(a)-Number(b));
+        }
+        pickerDirty = true;
+        renderPicker();
+        intentarGuardarPickerAuto();
+      });
+      main.appendChild(b);
+    }
+    for(let i=0;i<=9;i++){
+      const n = fmtPlus(i);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "num-btn plus-btn";
+      b.dataset.n = n;
+      b.textContent = n;
+      b.addEventListener("click", () => {
+        pickerPlus = pickerPlus === n ? "" : n;
+        pickerDirty = true;
+        renderPicker();
+        intentarGuardarPickerAuto();
+      });
+      plus.appendChild(b);
+    }
+  }
+
+  // Modal name
+  function openNameModal(title, defaultValue, onSave){
+    document.getElementById("modal-name-title").textContent = title;
+    const input = document.getElementById("input-name");
+    input.value = defaultValue || "";
+    document.getElementById("modal-name").style.display = "flex";
+    setTimeout(() => { try{ input.focus(); input.select(); }catch(e){} }, 50);
+    openNameModal._cb = onSave;
+  }
+  function closeNameModal(){ document.getElementById("modal-name").style.display = "none"; openNameModal._cb = null; }
+
+  function confirmar(title, text, onOk){
+    document.getElementById("confirm-title").textContent = title;
+    document.getElementById("confirm-text").textContent = text || "";
+    document.getElementById("modal-confirm").style.display = "flex";
+    confirmar._cb = onOk;
+  }
+  function closeConfirm(){ document.getElementById("modal-confirm").style.display = "none"; confirmar._cb = null; }
+
+  function agregarJugadaDesdePick(pick, nombre){
+    if(jugadaYaExiste(pick)){
+      avisarJugadaDuplicada();
+      return false;
+    }
+
+    jugadas.push({
+      nombre: nombre || ("Jugada " + (jugadas.length + 1)),
+      numeros: sortNums(pick.numeros),
+      plus: fmtPlus(pick.plus),
+      fecha: fechaActualTexto()
+    });
+    guardarJugadas();
+    renderTodoJugadas();
+    mostrarToast("Jugada guardada");
+    return true;
+  }
+  let editandoIndex = -1;
+  let editandoPick = null;
+
+  function renderEditarPreview(){
+    const cont = document.getElementById("editar-preview");
+    if(!cont || !editandoPick) return;
+    cont.innerHTML = buildBallsHTML(sortNums(editandoPick.numeros), null, editandoPick.plus);
+  }
+
+  function cerrarModalEditar(){
+    document.getElementById("modal-editar").style.display = "none";
+    editandoIndex = -1;
+    editandoPick = null;
+  }
+
+  function guardarEdicionActual(){
+    if(editandoIndex < 0 || !jugadas[editandoIndex] || !editandoPick) return;
+
+    const nuevaPick = {
+      numeros: sortNums(editandoPick.numeros),
+      plus: fmtPlus(editandoPick.plus)
+    };
+
+    if(nuevaPick.numeros.length !== 6 || !nuevaPick.plus){
+      mostrarToast("La jugada debe tener 6 números y Plus");
+      return;
+    }
+
+    if(jugadaYaExiste(nuevaPick, editandoIndex)){
+      avisarJugadaDuplicada();
+      return;
+    }
+
+    const nombre = document.getElementById("input-editar-nombre").value.trim();
+    jugadas[editandoIndex] = {
+      nombre: nombre || ("Jugada " + (editandoIndex + 1)),
+      numeros: nuevaPick.numeros,
+      plus: nuevaPick.plus,
+      fecha: jugadas[editandoIndex] && jugadas[editandoIndex].fecha ? jugadas[editandoIndex].fecha : fechaActualTexto(),
+      favoritoAt: jugadas[editandoIndex] && jugadas[editandoIndex].favoritoAt ? jugadas[editandoIndex].favoritoAt : null
+    };
+    guardarJugadas();
+    renderTodoJugadas();
+    cerrarModalEditar();
+    mostrarToast("Jugada actualizada");
+  }
+
+  function editarJugada(i){
+    const j = jugadas[i];
+    if(!j) return;
+    editandoIndex = i;
+    editandoPick = {numeros:sortNums(j.numeros), plus:fmtPlus(j.plus)};
+    document.getElementById("input-editar-nombre").value = j.nombre || ("Jugada " + (i + 1));
+    renderEditarPreview();
+    document.getElementById("modal-editar").style.display = "flex";
+  }
+
+  function renderTodoJugadas(){
+    renderListaJugadas();
+    renderUltimosSelectSorteos();
+    renderUltimosResultado();
+  }
+  function initEventos(){
+    themeButtons().forEach(b => b.addEventListener("click", toggleTema));
+
+    document.querySelectorAll(".nav button").forEach(btn => {
+      btn.addEventListener("click", () => openTab(btn.dataset.tab));
+    });
+
+    document.getElementById("btn-ultimo-detalles").addEventListener("click", () => showUltimoScreen("detalles"));
+    document.getElementById("btn-ultimo-volver").addEventListener("click", () => showUltimoScreen("main"));
+
+    document.getElementById("btn-agregar-jugada").addEventListener("click", () => {
+      openPicker(null, (pick) => {
+        agregarJugadaDesdePick(pick);
+      }, {manual:false});
+    });
+
+    document.getElementById("btn-compartir-jugadas").addEventListener("click", abrirCompartirJugadas);
+    document.getElementById("btn-cerrar-compartir-jugadas").addEventListener("click", cerrarCompartirJugadas);
+    document.getElementById("btn-compartir-todas-jugadas").addEventListener("click", seleccionarTodasCompartir);
+    document.getElementById("btn-limpiar-compartir-jugadas").addEventListener("click", limpiarCompartir);
+    document.getElementById("btn-copiar-compartir-jugadas").addEventListener("click", () => { copiarTextoCompartir(); });
+    document.getElementById("btn-enviar-compartir-jugadas").addEventListener("click", compartirTextoJugadas);
+    document.getElementById("modal-compartir-jugadas").addEventListener("click", (e) => {
+      if(e.target === document.getElementById("modal-compartir-jugadas")) cerrarCompartirJugadas();
+    });
+
+    document.getElementById("btn-borrar-todas").addEventListener("click", () => {
+      if(!jugadas.length){ mostrarToast("No hay jugadas"); return; }
+      confirmar("¿Borrar TODAS las jugadas?", "Se eliminarán todas tus jugadas guardadas.", () => {
+        jugadas = [];
+        guardarJugadas();
+        renderTodoJugadas();
+        showJugScreen("main");
+        mostrarToast("Se borraron todas");
+      });
+    });
+
+    document.getElementById("btn-volver-jugadas").addEventListener("click", () => showJugScreen("main"));
+    document.getElementById("btn-ir-ultimos").addEventListener("click", () => {
+      showJugScreen("ultimos");
+      renderUltimosResultado();
+    });
+    document.getElementById("btn-volver-ultimos").addEventListener("click", () => showJugScreen("main"));
+
+    document.getElementById("ultimos-select-jugada").addEventListener("change", () => {
+      if(document.getElementById("ultimos-select-jugada").value !== ""){
+        window._ultimosCustomPick = null;
+        document.getElementById("ultimos-pick").innerHTML = "";
+        document.getElementById("ultimos-plus-label").textContent = "";
+      }
+      renderUltimosResultado();
+    });
+    document.getElementById("ultimos-select-sorteo").addEventListener("change", renderUltimosResultado);
+    document.getElementById("btn-ultimos-custom").addEventListener("click", () => {
+      openPicker(window._ultimosCustomPick || null, (pick) => {
+        window._ultimosCustomPick = pick;
+        document.getElementById("ultimos-select-jugada").value = "";
+        document.getElementById("ultimos-pick").innerHTML = buildBallsHTML(sortNums(pick.numeros), null, pick.plus);
+        document.getElementById("ultimos-plus-label").textContent = "Número Plus: " + fmtPlus(pick.plus);
+        renderUltimosResultado();
+      }, {manual:false});
+    });
+
+    document.getElementById("btn-ruleta-generar").addEventListener("click", () => {
+      renderRuleta(generarJugadaAleatoria());
+    });
+    document.getElementById("btn-ruleta-guardar").addEventListener("click", () => {
+      const p = window._ruletaPick || generarJugadaAleatoria();
+      jugadaTemporal = p;
+      openNameModal("Guardar jugada", "Ruleta " + (jugadas.length + 1), (name) => {
+        agregarJugadaDesdePick(jugadaTemporal, name);
+      });
+    });
+
+    document.getElementById("btn-editar-cancelar").addEventListener("click", cerrarModalEditar);
+    document.getElementById("btn-editar-guardar").addEventListener("click", guardarEdicionActual);
+    document.getElementById("btn-editar-cambiar").addEventListener("click", () => {
+      if(editandoIndex < 0 || !editandoPick) return;
+      openPicker(editandoPick, (pick) => {
+        editandoPick = pick;
+        renderEditarPreview();
+        guardarEdicionActual();
+      }, {manual:true, saveText:"Actualizar jugada"});
+    });
+
+    document.getElementById("btn-name-cancel").addEventListener("click", closeNameModal);
+    document.getElementById("btn-name-save").addEventListener("click", () => {
+      const value = document.getElementById("input-name").value.trim();
+      if(openNameModal._cb) openNameModal._cb(value);
+      closeNameModal();
+    });
+
+    document.getElementById("btn-confirm-cancel").addEventListener("click", closeConfirm);
+    document.getElementById("btn-confirm-ok").addEventListener("click", () => {
+      const cb = confirmar._cb;
+      closeConfirm();
+      if(cb) cb();
+    });
+
+    document.getElementById("picker-close").addEventListener("click", closePicker);
+    document.getElementById("picker-cancel").addEventListener("click", closePicker);
+    document.getElementById("picker-save").addEventListener("click", savePicker);
+  }
+
+  function init(){
     cargarTema();
-    construirPicker();
+    initPicker();
+    initEventos();
     cargarJugadas();
     renderUltimo();
-    renderDetallesUltimo();
-    renderJugadas();
-    renderSelectSorteos();
-    generarRuleta();
-    initEvents();
+    renderUltimoDetalles();
+    renderListaJugadas();
+    renderUltimosSelectSorteos();
+    renderRuleta(generarJugadaAleatoria());
+    renderUltimosResultado();
+    showUltimoScreen("main");
+    showJugScreen("main");
   }
 
-  iniciar();
+
+  // Refresco automático sin botones ni avisos, adaptado del Quini 6.
+  // Si sólo cambia el historial, actualizar los resultados en el DOM sin navegar.
+  // Si cambia el código, cargar la versión nueva únicamente en Inicio y sin edición.
+  function firmaLoto(doc){
+    const script = doc.getElementById("loto-app-script");
+    if(!script || !doc.querySelector(".app") || !doc.getElementById("tab-ultimo") || !doc.getElementById("tab-jugadas")) return null;
+    const codigo = script.textContent;
+    const marca = "const HISTORIAL_COMPLETO = [";
+    const inicio = codigo.indexOf(marca);
+    if(inicio < 0) return null;
+    const desde = inicio + marca.length - 1;
+    const hasta = codigo.indexOf("\n];", desde);
+    if(hasta < 0) return null;
+    const cuerpo = doc.body.cloneNode(true);
+    cuerpo.querySelector("#loto-app-script").remove();
+    const estructura = [doc.head.innerHTML, cuerpo.innerHTML, codigo.slice(0,desde), codigo.slice(hasta+2)].join("\n");
+    const historial = codigo.slice(desde,hasta+2);
+    return {estructura, historial, completa:estructura+"\n"+historial};
+  }
+  function leerHistorialPublicado(texto){
+    try{
+      // Convertir únicamente claves de objeto sin comillas; no ejecutar código remoto.
+      const json = texto.replace(/"(?:\\.|[^"\\])*"|([A-Za-z_$][\w$]*)(?=\s*:)/g,(m,k)=>k?JSON.stringify(k):m);
+      const lista = JSON.parse(json);
+      if(!Array.isArray(lista) || lista.length < 10 || lista.length < HISTORIAL_COMPLETO.length) return null;
+      const nombres = ["Tradicional","Match","Desquite","Sale o Sale"];
+      const numerosOK = a => Array.isArray(a) && a.length===6 && new Set(a).size===6 && a.every(n=>typeof n==="string" && /^(?:[0-3][0-9]|4[0-5])$/.test(n));
+      for(let i=0;i<lista.length;i++){
+        const s=lista[i];
+        if(!s || typeof s.numeroSorteo!=="string" || !/^\d+$/.test(s.numeroSorteo) || (i>0 && Number(lista[i-1].numeroSorteo)!==Number(s.numeroSorteo)+1)) return null;
+        if(typeof s.fechaTexto!=="string" || !/^\d{2}\/\d{2}\/\d{4}$/.test(s.fechaTexto) || fechaConDia(s.fechaTexto)===s.fechaTexto || fmtPlus(s.numeroPlus)==="") return null;
+        if(typeof s.pozoAcumuladoTexto!=="string" || /[<>&]/.test(s.pozoAcumuladoTexto)) return null;
+        if(!Array.isArray(s.juegos) || s.juegos.length!==4 || !s.juegos.every((j,k)=>j && j.nombre===nombres[k] && numerosOK(j.numeros) && Array.isArray(j.ganadores) && j.ganadores.length>0 && j.ganadores.every(g=>g && [g.aciertos,g.ganadores,g.premio].every(v=>typeof v==="string" && !/[<>&]/.test(v))))) return null;
+        s.numeroPlus=fmtPlus(s.numeroPlus);
+      }
+      if(Number(lista[0].numeroSorteo)<Number(ULTIMO_SORTEO.numeroSorteo)) return null;
+      return lista;
+    }catch(e){return null;}
+  }
+  let actualizacionPendienteLoto = null;
+  let consultaLotoEnCurso = false, ultimaConsultaLoto = 0, actualizandoLoto = false;
+  const llaveIntentoLoto = "lotoplus_actualizacion_intento_v1";
+  function huellaLoto(t){
+    let h=2166136261;
+    for(let i=0;i<t.length;i++) h=Math.imul(h^t.charCodeAt(i),16777619);
+    return (h>>>0).toString(16)+":"+t.length;
+  }
+  function puedeActualizarLoto(){
+    if(document.hidden || actualizandoLoto || pickerSuspendidoPorCambioTab) return false;
+    if(!document.getElementById("tab-ultimo").classList.contains("active") || !document.getElementById("ultimo-screen-main").classList.contains("active")) return false;
+    return !Array.from(document.querySelectorAll(".modal-overlay")).some(el=>getComputedStyle(el).display!=="none");
+  }
+  function aplicarActualizacionPendienteLoto(){
+    if(!actualizacionPendienteLoto || !puedeActualizarLoto()) return;
+    const pendiente=actualizacionPendienteLoto;
+    if(pendiente.version.estructura===versionActualLoto.estructura){
+      const lista=leerHistorialPublicado(pendiente.version.historial);
+      if(!lista){actualizacionPendienteLoto=null;return;}
+      const sel=document.getElementById("ultimos-select-sorteo");
+      const indice=Number(sel.value)||0;
+      const anterior=indice>0 && HISTORIAL_COMPLETO[indice] ? HISTORIAL_COMPLETO[indice].numeroSorteo : null;
+      HISTORIAL_COMPLETO.splice(0,HISTORIAL_COMPLETO.length,...lista);
+      ULTIMO_SORTEO=HISTORIAL_COMPLETO[0];
+      versionActualLoto=pendiente.version;
+      actualizacionPendienteLoto=null;
+      renderUltimo();renderUltimoDetalles();renderListaJugadas();renderUltimosSelectSorteos();
+      if(anterior){const i=HISTORIAL_COMPLETO.slice(0,10).findIndex(s=>s.numeroSorteo===anterior);if(i>=0)sel.value=String(i);}
+      renderUltimosResultado();
+      if(detalleJugadaActual && jugadas.includes(detalleJugadaActual)) renderDetalleJugadaUltimo(detalleJugadaActual);
+      return;
+    }
+    // Actualización de código: una sola navegación por versión, sin avisos.
+    try{if(sessionStorage.getItem(llaveIntentoLoto)===pendiente.id)return;sessionStorage.setItem(llaveIntentoLoto,pendiente.id);}catch(e){}
+    actualizandoLoto=true;
+    location.replace(pendiente.url);
+  }
+  async function comprobarActualizacionLoto(){
+    if(!/^https?:$/.test(location.protocol) || !versionActualLoto || document.hidden || actualizandoLoto || consultaLotoEnCurso) return;
+    if(Date.now()-ultimaConsultaLoto<15000){aplicarActualizacionPendienteLoto();return;}
+    consultaLotoEnCurso=true;ultimaConsultaLoto=Date.now();
+    const url=new URL(location.href);url.hash="";url.searchParams.set("_lpv",String(Date.now()));
+    const controller=typeof AbortController!=="undefined"?new AbortController():null;
+    const timeout=controller?setTimeout(()=>controller.abort(),12000):null;
+    try{
+      const res=await fetch(url.href,{cache:"no-store",credentials:"same-origin",signal:controller?controller.signal:undefined});
+      if(!res.ok || new URL(res.url||url.href).origin!==location.origin)return;
+      const doc=new DOMParser().parseFromString(await res.text(),"text/html");
+      const nueva=firmaLoto(doc);
+      if(!nueva)return;
+      if(nueva.completa===versionActualLoto.completa){actualizacionPendienteLoto=null;return;}
+      // Rechazar historiales incompletos o anteriores incluso si cambió la estructura.
+      if(!leerHistorialPublicado(nueva.historial))return;
+      actualizacionPendienteLoto={id:huellaLoto(versionActualLoto.completa)+">"+huellaLoto(nueva.completa),url:url.href,version:nueva};
+      aplicarActualizacionPendienteLoto();
+    }catch(e){/* Sin conexión: mantener la versión en uso. */}
+    finally{if(timeout)clearTimeout(timeout);consultaLotoEnCurso=false;}
+  }
+  function iniciarRefrescoLoto(){
+    if(!/^https?:$/.test(location.protocol))return;
+    setTimeout(comprobarActualizacionLoto,1200);
+    setInterval(comprobarActualizacionLoto,60000);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)comprobarActualizacionLoto();});
+    window.addEventListener("focus",comprobarActualizacionLoto);
+    window.addEventListener("online",comprobarActualizacionLoto);
+    window.addEventListener("pageshow",()=>{if(document.readyState==="complete")comprobarActualizacionLoto();});
+  }
+
+  function arrancarLoto(){
+    versionActualLoto=firmaLoto(document);
+    init();
+    iniciarRefrescoLoto();
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",arrancarLoto,{once:true});
+  else arrancarLoto();
 })();
 </script>
 </body>
